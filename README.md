@@ -31,8 +31,8 @@ A balance between melancholic cyberpunk twilight and calm readability — soft n
 
 - [x] **Theme & Palette Sandbox** — Dark / Light mode switcher, live neon glow slider, copyable CSS tokens, and `Jura` typography test.
 - [x] **Interactive 0.05-Step Rating Prototype** — Live weighted score preview for film criteria.
-- [ ] **tWinpy Monogram** — Minimalist crossed-pinkies mark integrated into the letter `W`.
-- [ ] **Scroll-Driven Cassette Card** — Interactive tactile film card prototype.
+- [x] **tWinpy Monogram** — Minimalist crossed-pinkies mark integrated into the letter `W`.
+- [x] **Scroll-Driven Cassette Card** — Interactive tactile film card prototype.
 
 ---
 
