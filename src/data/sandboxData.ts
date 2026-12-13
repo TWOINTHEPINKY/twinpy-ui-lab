@@ -1,3 +1,4 @@
+export type SandboxTab = 'palette' | 'cassette';
 export type ThemeMode = 'dark' | 'light';
 export type FontMode = 'jura-only' | 'jura-manrope';
 export type DemoLocale = 'ru' | 'en';
@@ -315,3 +316,111 @@ export const INTERSTELLAR_META: Record<
     imageAlt: 'Luminous cosmic accretion ring in muted dusty rose and deep twilight plum',
   },
 };
+
+export const BLADE_RUNNER_CRITERIA: CriterionConfig[] = [
+  {
+    id: 'concept',
+    weight: 0.10,
+    defaultScore: 4.80,
+    label: { ru: 'Идея', en: 'Concept' },
+    hint: { ru: 'Философия памяти и души', en: 'Philosophy of memory & soul' },
+  },
+  {
+    id: 'story',
+    weight: 0.18,
+    defaultScore: 4.65,
+    label: { ru: 'Сюжет', en: 'Story' },
+    hint: { ru: 'Неспешное детективное русло', en: 'Unhurried noir investigation' },
+  },
+  {
+    id: 'acting',
+    weight: 0.15,
+    defaultScore: 4.75,
+    label: { ru: 'Актёры', en: 'Acting' },
+    hint: { ru: 'Сдержанная хрупкость Кея', en: 'Quiet fragility in frame' },
+  },
+  {
+    id: 'chemistry',
+    weight: 0.12,
+    defaultScore: 4.70,
+    label: { ru: 'Химия', en: 'Chemistry' },
+    hint: { ru: 'Кей и Джой под дождём', en: 'K & Joi under neon rain' },
+  },
+  {
+    id: 'atmosphere',
+    weight: 0.14,
+    defaultScore: 5.00,
+    label: { ru: 'Атмосфера', en: 'Atmosphere' },
+    hint: { ru: 'Свет Дикинса и туман', en: 'Deakins light & monolith fog' },
+  },
+  {
+    id: 'soundtrack',
+    weight: 0.08,
+    defaultScore: 4.90,
+    label: { ru: 'Саундтрек', en: 'Soundtrack' },
+    hint: { ru: 'Низкий гул синтезаторов', en: 'Sub-bass synth resonance' },
+  },
+  {
+    id: 'emotion',
+    weight: 0.15,
+    defaultScore: 4.80,
+    label: { ru: 'Эмоции', en: 'Emotion' },
+    hint: { ru: 'Тихая светлая грусть', en: 'Luminous quiet melancholy' },
+  },
+  {
+    id: 'rewatch',
+    weight: 0.08,
+    defaultScore: 4.70,
+    label: { ru: 'Пересмотр', en: 'Rewatch' },
+    hint: { ru: 'Как ночной ритуал', en: 'Like a late-night ritual' },
+  },
+];
+
+export const BLADE_RUNNER_DOSSIER: Record<
+  DemoLocale,
+  {
+    synopsisLabel: string;
+    synopsis: string;
+    castLabel: string;
+    cast: { name: string; role: string }[];
+    passportLabel: string;
+    passportTags: string[];
+    scoringLabel: string;
+  }
+> = {
+  ru: {
+    synopsisLabel: 'Синопсис',
+    synopsis:
+      'Офицер полиции Лос-Анджелеса Кей обнаруживает давно погребённую тайну, способную разрушить хрупкий порядок между людьми и репликантами. Чтобы понять, что в его воспоминаниях настоящее, он отправляется по следу исчезнувшего Рика Декарда через туманные руины старого мира.',
+    castLabel: 'В ролях',
+    cast: [
+      { name: 'Райан Гослинг', role: 'Офицер Кей' },
+      { name: 'Харрисон Форд', role: 'Рик Декард' },
+      { name: 'Ана де Армас', role: 'Джой' },
+      { name: 'Сильвия Хукс', role: 'Лав' },
+      { name: 'Робин Райт', role: 'Лейтенант Джоши' },
+      { name: 'Джаред Лето', role: 'Ниандер Уоллес' },
+    ],
+    passportLabel: 'Паспорт «Отдушины»',
+    passportTags: ['для дождливой ночи', 'чтобы помолчать'],
+    scoringLabel: 'Оценка TWINPY',
+  },
+  en: {
+    synopsisLabel: 'Synopsis',
+    synopsis:
+      'LAPD Blade Runner K uncovers a long-buried secret capable of plunging what remains of society into chaos. Searching for what is genuinely real inside his own implanted memories, his quiet investigation leads him through rain-soaked ruins toward former runner Rick Deckard.',
+    castLabel: 'Cast',
+    cast: [
+      { name: 'Ryan Gosling', role: 'Officer K' },
+      { name: 'Harrison Ford', role: 'Rick Deckard' },
+      { name: 'Ana de Armas', role: 'Joi' },
+      { name: 'Sylvia Hoeks', role: 'Luv' },
+      { name: 'Robin Wright', role: 'Lt. Joshi' },
+      { name: 'Jared Leto', role: 'Niander Wallace' },
+    ],
+    passportLabel: 'Solace Passport',
+    passportTags: ['for a rainy night', 'to sit in silence'],
+    scoringLabel: 'TWINPY Score',
+  },
+};
+

@@ -4,9 +4,11 @@ import { TopControlBar } from './components/TopControlBar';
 import { PaletteSection } from './components/PaletteSection';
 import { FilmShowcaseSection } from './components/FilmShowcaseSection';
 import { ScoringCalculatorSection } from './components/ScoringCalculatorSection';
-import type { DemoLocale, FontMode, ThemeMode } from './data/sandboxData';
+import { CassettePage } from './components/CassettePage';
+import type { DemoLocale, FontMode, SandboxTab, ThemeMode } from './data/sandboxData';
 
 export default function App() {
+  const [activeTab, setActiveTab] = useState<SandboxTab>('palette');
   const [theme, setTheme] = useState<ThemeMode>('dark');
   const [fontMode, setFontMode] = useState<FontMode>('jura-only');
   const [glowPercent, setGlowPercent] = useState<number>(60);
@@ -16,6 +18,11 @@ export default function App() {
     value: string;
   } | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  const handleTabChange = useCallback((nextTab: SandboxTab) => {
+    setActiveTab(nextTab);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
 
   // Sync theme class on <html>
   useEffect(() => {
@@ -82,6 +89,8 @@ export default function App() {
   return (
     <div id="top" className="min-h-screen transition-colors duration-300">
       <TopControlBar
+        activeTab={activeTab}
+        onTabChange={handleTabChange}
         theme={theme}
         onThemeChange={setTheme}
         fontMode={fontMode}
@@ -92,75 +101,88 @@ export default function App() {
         onDemoLocaleChange={setDemoLocale}
       />
 
-      <main className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
-        {/* Editorial Sandbox Intro */}
-        <section className="mb-16 max-w-2xl space-y-4 sm:mb-20">
-          <p
-            className="text-sm font-medium tracking-[0.14em]"
-            style={{
-              fontFamily: 'var(--font-display)',
-              color: 'var(--text-muted-on-canvas)',
-            }}
-          >
-            UI-песочница · genuine and dear
-          </p>
-          <h1
-            className="text-3xl font-bold tracking-tight sm:text-5xl"
-            style={{
-              fontFamily: 'var(--font-display)',
-              color: 'var(--text-on-canvas)',
-              textWrap: 'balance',
-            }}
-          >
-            Визуальная система киносервиса TWINPY
-          </h1>
-          <p
-            className="text-base leading-relaxed sm:text-lg"
-            style={{
-              fontFamily: 'var(--font-body)',
-              color: 'var(--text-muted-on-canvas)',
-            }}
-          >
-            Киберпанк-артхаус без вырвиглазной кислотности: мягкий сливовый полумрак, тёплый розовый неон, геометрическая точность Jura и взвешенная система личных оценок.
-          </p>
-        </section>
+      {activeTab === 'palette' ? (
+        <>
+          <main className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
+            {/* Editorial Sandbox Intro */}
+            <section className="mb-16 max-w-2xl space-y-4 sm:mb-20">
+              <p
+                className="text-sm font-medium tracking-[0.14em]"
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  color: 'var(--text-muted-on-canvas)',
+                }}
+              >
+                UI-песочница · genuine and dear
+              </p>
+              <h1
+                className="text-3xl font-bold tracking-tight sm:text-5xl"
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  color: 'var(--text-on-canvas)',
+                  textWrap: 'balance',
+                }}
+              >
+                Визуальная система киносервиса TWINPY
+              </h1>
+              <p
+                className="text-base leading-relaxed sm:text-lg"
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  color: 'var(--text-muted-on-canvas)',
+                }}
+              >
+                Киберпанк-артхаус без вырвиглазной кислотности: мягкий сливовый полумрак, тёплый розовый неон, геометрическая точность Jura и взвешенная система личных оценок.
+              </p>
+            </section>
 
-        <div className="space-y-20 sm:space-y-24">
-          <PaletteSection
+            <div className="space-y-20 sm:space-y-24">
+              <PaletteSection
+                theme={theme}
+                glowPercent={glowPercent}
+                copiedToken={copiedState?.tokenId ?? null}
+                onCopyValue={handleCopyValue}
+              />
+
+              <FilmShowcaseSection
+                demoLocale={demoLocale}
+                fontMode={fontMode}
+                glowPercent={glowPercent}
+              />
+
+              <ScoringCalculatorSection
+                demoLocale={demoLocale}
+                glowPercent={glowPercent}
+              />
+            </div>
+          </main>
+
+          <footer
+            className="mt-16 border-t py-8 transition-colors duration-300"
+            style={{ borderColor: 'var(--border-on-canvas)' }}
+          >
+            <div
+              className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-3 px-4 text-xs sm:flex-row sm:items-center sm:px-6"
+              style={{
+                fontFamily: 'var(--font-display)',
+                color: 'var(--text-muted-on-canvas)',
+              }}
+            >
+              <span>tWinpy · genuine and dear</span>
+              <span>Интерактивный стенд дизайн-токенов, типографики и шкалы оценки</span>
+            </div>
+          </footer>
+        </>
+      ) : (
+        <main>
+          <CassettePage
             theme={theme}
-            glowPercent={glowPercent}
-            copiedToken={copiedState?.tokenId ?? null}
-            onCopyValue={handleCopyValue}
-          />
-
-          <FilmShowcaseSection
-            demoLocale={demoLocale}
             fontMode={fontMode}
             glowPercent={glowPercent}
-          />
-
-          <ScoringCalculatorSection
             demoLocale={demoLocale}
-            glowPercent={glowPercent}
           />
-        </div>
-      </main>
-
-      <footer
-        className="mt-16 border-t py-8 transition-colors duration-300"
-        style={{ borderColor: 'var(--border-on-canvas)' }}
-      >
-        <div
-          className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-3 px-4 text-xs sm:flex-row sm:items-center sm:px-6"
-          style={{
-            fontFamily: 'var(--font-display)',
-            color: 'var(--text-muted-on-canvas)',
-          }}
-        >
-          <span>tWinpy · genuine and dear</span>
-          <span>Интерактивный стенд дизайн-токенов, типографики и шкалы оценки</span>
-        </div>
-      </footer>
+        </main>
+      )}
 
       {/* Copy Toast Notification */}
       <div

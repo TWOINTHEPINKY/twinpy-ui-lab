@@ -1,7 +1,9 @@
 import { Moon, Sun } from 'lucide-react';
-import type { DemoLocale, FontMode, ThemeMode } from '../data/sandboxData';
+import type { DemoLocale, FontMode, SandboxTab, ThemeMode } from '../data/sandboxData';
 
 interface TopControlBarProps {
+  activeTab: SandboxTab;
+  onTabChange: (next: SandboxTab) => void;
   theme: ThemeMode;
   onThemeChange: (next: ThemeMode) => void;
   fontMode: FontMode;
@@ -13,6 +15,8 @@ interface TopControlBarProps {
 }
 
 export function TopControlBar({
+  activeTab,
+  onTabChange,
   theme,
   onThemeChange,
   fontMode,
@@ -35,32 +39,84 @@ export function TopControlBar({
         })`,
       }}
     >
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:flex-nowrap">
-        {/* Brand Wordmark */}
-        <a
-          href="#top"
-          className="shrink-0 whitespace-nowrap text-[22px] font-bold tracking-[0.06em] select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E86BA8]"
-          style={{
-            fontFamily: 'var(--font-display)',
-            color: 'var(--text-primary)',
-          }}
-          aria-label="tWinpy"
-        >
-          t
-          <span
-            className="inline-block transition-all duration-200"
-            style={{
-              color: 'var(--accent)',
-              textShadow: `0 0 18px rgba(232, 107, 168, ${glowAlpha}), 0 0 6px rgba(232, 107, 168, ${glowAlpha})`,
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-4 py-2.5 sm:px-6 xl:flex-nowrap">
+        {/* Brand Wordmark + Primary View Tabs */}
+        <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+          <button
+            type="button"
+            onClick={() => {
+              onTabChange('palette');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
+            className="shrink-0 whitespace-nowrap text-[22px] font-bold tracking-[0.06em] select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E86BA8]"
+            style={{
+              fontFamily: 'var(--font-display)',
+              color: 'var(--text-primary)',
+            }}
+            aria-label="tWinpy"
           >
-            W
-          </span>
-          inpy
-        </a>
+            t
+            <span
+              className="inline-block transition-all duration-200"
+              style={{
+                color: 'var(--accent)',
+                textShadow: `0 0 18px rgba(232, 107, 168, ${glowAlpha}), 0 0 6px rgba(232, 107, 168, ${glowAlpha})`,
+              }}
+            >
+              W
+            </span>
+            inpy
+          </button>
+
+          <nav
+            className="inline-flex items-center rounded-lg border p-0.5"
+            style={{
+              backgroundColor: '#120E1A',
+              borderColor: 'var(--border)',
+            }}
+            aria-label="Разделы песочницы"
+          >
+            <button
+              type="button"
+              onClick={() => onTabChange('palette')}
+              aria-current={activeTab === 'palette' ? 'page' : undefined}
+              className="whitespace-nowrap shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E86BA8]"
+              style={{
+                fontFamily: 'var(--font-display)',
+                backgroundColor:
+                  activeTab === 'palette' ? 'var(--bg-surface-elevated)' : 'transparent',
+                color: activeTab === 'palette' ? 'var(--text-primary)' : 'var(--text-muted)',
+                boxShadow:
+                  activeTab === 'palette'
+                    ? `inset 0 0 0 1px rgba(232, 107, 168, 0.35), 0 0 12px rgba(232, 107, 168, ${((glowPercent / 100) * 0.22).toFixed(3)})`
+                    : 'none',
+              }}
+            >
+              Палитра и Шрифт
+            </button>
+            <button
+              type="button"
+              onClick={() => onTabChange('cassette')}
+              aria-current={activeTab === 'cassette' ? 'page' : undefined}
+              className="whitespace-nowrap shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E86BA8]"
+              style={{
+                fontFamily: 'var(--font-display)',
+                backgroundColor:
+                  activeTab === 'cassette' ? 'var(--bg-surface-elevated)' : 'transparent',
+                color: activeTab === 'cassette' ? 'var(--text-primary)' : 'var(--text-muted)',
+                boxShadow:
+                  activeTab === 'cassette'
+                    ? `inset 0 0 0 1px rgba(232, 107, 168, 0.35), 0 0 12px rgba(232, 107, 168, ${((glowPercent / 100) * 0.22).toFixed(3)})`
+                    : 'none',
+              }}
+            >
+              Карточка-Кассета
+            </button>
+          </nav>
+        </div>
 
         {/* Sandbox Controls */}
-        <div className="flex flex-1 flex-wrap items-center justify-end gap-3 sm:gap-4">
+        <div className="flex flex-1 flex-wrap items-center justify-end gap-2.5 sm:gap-3">
           {/* Theme Switcher */}
           <div
             className="inline-flex items-center rounded-lg border p-0.5"
@@ -175,7 +231,7 @@ export function TopControlBar({
               aria-label="Интенсивность неонового свечения"
               className="twinpy-slider w-20 sm:w-24"
               style={{
-                background: `linear-gradient(to right, #E86BA8 0%, #E86BA8 ${glowPercent}%, rgba(165, 140, 168, 0.25) ${glowPercent}%, rgba(165, 140, 168, 0.25) 100%)`,
+                background: `linear-gradient(to right, #E86BA8 0%, #E86BA8 ${glowPercent}%, #281E38 ${glowPercent}%, #281E38 100%)`,
               }}
             />
             <span

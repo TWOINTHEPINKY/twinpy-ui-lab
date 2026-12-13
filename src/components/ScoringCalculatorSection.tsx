@@ -397,7 +397,7 @@ export function ScoringCalculatorSection({
                     }
                     className="twinpy-slider w-full"
                     style={{
-                      background: `linear-gradient(to right, #E86BA8 0%, #E86BA8 ${fillPercent}%, rgba(165, 140, 168, 0.22) ${fillPercent}%, rgba(165, 140, 168, 0.22) 100%)`,
+                      background: `linear-gradient(to right, #E86BA8 0%, #E86BA8 ${fillPercent}%, #281E38 ${fillPercent}%, #281E38 100%)`,
                     }}
                   />
 

@@ -54,14 +54,55 @@ body {
   transition: background-color 300ms ease, color 300ms ease;
 }
 
+/* Custom scrollbar matching TWINPY palette */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2E2242 #120E1A;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #120E1A;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #2E2242;
+  background-image: linear-gradient(
+    180deg,
+    rgba(232, 107, 168, 0.45) 0%,
+    rgba(46, 34, 66, 0.92) 50%,
+    rgba(232, 107, 168, 0.45) 100%
+  );
+  border-radius: 9999px;
+  border: 2px solid #120E1A;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #E86BA8;
+  background-image: none;
+  box-shadow: 0 0 12px rgba(232, 107, 168, 0.65);
+}
+
 /* Custom range slider for TWINPY controls */
 .twinpy-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
+  height: 5px;
   border-radius: 9999px;
+  background-color: #281E38;
+  accent-color: #E86BA8;
   outline: none;
   cursor: pointer;
+}
+
+.twinpy-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
 }
 
 .twinpy-slider::-webkit-slider-thumb {
@@ -69,16 +110,24 @@ body {
   appearance: none;
   width: 16px;
   height: 16px;
+  margin-top: -5.5px;
   border-radius: 50%;
   background: #E86BA8;
   border: 2px solid #F2E4EE;
-  box-shadow: 0 0 12px rgba(232, 107, 168, var(--glow-alpha));
+  box-shadow: 0 0 14px rgba(232, 107, 168, calc(0.45 + 0.35 * var(--glow-intensity)));
   cursor: pointer;
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
 }
 
 .twinpy-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
+  transform: scale(1.16);
+  box-shadow: 0 0 18px rgba(232, 107, 168, 0.8);
+}
+
+.twinpy-slider::-moz-range-track {
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #281E38;
 }
 
 .twinpy-slider::-moz-range-thumb {
@@ -87,7 +136,7 @@ body {
   border-radius: 50%;
   background: #E86BA8;
   border: 2px solid #F2E4EE;
-  box-shadow: 0 0 12px rgba(232, 107, 168, var(--glow-alpha));
+  box-shadow: 0 0 14px rgba(232, 107, 168, calc(0.45 + 0.35 * var(--glow-intensity)));
   cursor: pointer;
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
 }
