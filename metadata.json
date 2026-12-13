@@ -1,0 +1,6 @@
+{
+  "name": "TWINPY — UI-песочница",
+  "description": "Интерактивная UI-песочница для киносервиса TWINPY в эстетике мягкого киберпанк-артхауса.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

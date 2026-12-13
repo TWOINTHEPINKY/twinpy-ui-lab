@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light theme tokens */
+  --bg-main: #F6F4F9;
+  --text-on-light: #1C1528;
+  --text-on-canvas: #1C1528;
+  --text-muted-on-canvas: #64506D;
+  --border-on-canvas: rgba(28, 21, 40, 0.12);
+
+  /* Surface block tokens (identical across themes) */
+  --bg-surface: #1C1528;
+  --bg-surface-elevated: #231A32;
+  --text-primary: #F2E4EE;
+  --text-muted: #A58CA8;
+  --accent: #E86BA8;
+  --border: rgba(232, 107, 168, 0.14);
+
+  /* Dynamic glow control (0..1, default 0.60 -> 0.22 alpha) */
+  --glow-intensity: 0.6;
+  --glow-alpha: calc(0.36667 * var(--glow-intensity));
+  --glow: 0 0 24px rgba(232, 107, 168, var(--glow-alpha));
+  --surface-shadow: 0 14px 36px rgba(28, 21, 40, 0.14), var(--glow);
+
+  /* Typography */
+  --font-display: 'Jura', system-ui, -apple-system, sans-serif;
+  --font-body: 'Jura', system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  --bg-main: #120E1A;
+  --text-on-canvas: #F2E4EE;
+  --text-muted-on-canvas: #A58CA8;
+  --border-on-canvas: rgba(232, 107, 168, 0.14);
+  --surface-shadow: 0 16px 40px rgba(8, 5, 12, 0.45), var(--glow);
+}
+
+html {
+  background-color: var(--bg-main);
+  color: var(--text-on-canvas);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  color: var(--text-on-canvas);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+/* Custom range slider for TWINPY controls */
+.twinpy-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.twinpy-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #E86BA8;
+  border: 2px solid #F2E4EE;
+  box-shadow: 0 0 12px rgba(232, 107, 168, var(--glow-alpha));
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+
+.twinpy-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.twinpy-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #E86BA8;
+  border: 2px solid #F2E4EE;
+  box-shadow: 0 0 12px rgba(232, 107, 168, var(--glow-alpha));
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+
+.twinpy-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #E86BA8;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
