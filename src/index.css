@@ -2,12 +2,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Light theme tokens */
-  --bg-main: #F6F4F9;
+  /* Light theme tokens — soft beige-violet velour */
+  --bg-main: #ECE3E6;
   --text-on-light: #1C1528;
   --text-on-canvas: #1C1528;
-  --text-muted-on-canvas: #64506D;
-  --border-on-canvas: rgba(28, 21, 40, 0.12);
+  --text-muted-on-canvas: #5F4A68;
+  --border-on-canvas: rgba(28, 21, 40, 0.14);
 
   /* Surface block tokens (identical across themes) */
   --bg-surface: #1C1528;
@@ -21,7 +21,7 @@
   --glow-intensity: 0.6;
   --glow-alpha: calc(0.36667 * var(--glow-intensity));
   --glow: 0 0 24px rgba(232, 107, 168, var(--glow-alpha));
-  --surface-shadow: 0 14px 36px rgba(28, 21, 40, 0.14), var(--glow);
+  --surface-shadow: 0 14px 36px rgba(28, 21, 40, 0.16), var(--glow);
 
   /* Theme 2A: Atmosphere & Optics live tuning tokens */
   --grain-percent: 11;
@@ -59,15 +59,18 @@ body {
   transition: background-color 300ms ease, color 300ms ease;
 }
 
-/* ==================== 35MM FILM GRAIN OVERLAY (220x220, baseFrequency 0.65, contrast boosted) ==================== */
+/* ==================== 35MM FILM GRAIN OVERLAY ==================== */
+/* Light theme: dedicated dark-plum #2E1E3A SVG noise in multiply mode */
 .twinpy-film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.25' intercept='-0.60'/%3E%3CfeFuncG type='linear' slope='1.95' intercept='-0.58'/%3E%3CfeFuncB type='linear' slope='2.15' intercept='-0.56'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='gl'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch' result='t'/%3E%3CfeColorMatrix type='luminanceToAlpha' in='t' result='a'/%3E%3CfeComponentTransfer in='a' result='c'%3E%3CfeFuncA type='linear' slope='2.8' intercept='-0.9'/%3E%3C/feComponentTransfer%3E%3CfeFlood flood-color='%232E1E3A' result='plum'/%3E%3CfeComposite in='plum' in2='c' operator='in'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23gl)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 220px 220px;
   mix-blend-mode: multiply;
 }
 
+/* Dark theme: bright rose-tinted 35mm SVG noise in screen mode */
 .dark .twinpy-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='gd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.25' intercept='-0.60'/%3E%3CfeFuncG type='linear' slope='1.95' intercept='-0.58'/%3E%3CfeFuncB type='linear' slope='2.15' intercept='-0.56'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23gd)'/%3E%3C/svg%3E");
   mix-blend-mode: screen;
 }
 
@@ -205,7 +208,7 @@ html:not(.dark) .twinpy-matte-plastic {
     0 0 28px rgba(232, 107, 168, 0.48);
 }
 
-/* Light theme: buttons sitting directly on #F6F4F9 light canvas */
+/* Light theme: buttons sitting directly on #ECE3E6 beige-violet velour canvas */
 html:not(.dark) .twinpy-lens-on-canvas {
   background: rgba(28, 21, 40, 0.82);
   color: #F2E4EE;

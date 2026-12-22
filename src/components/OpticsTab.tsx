@@ -135,7 +135,7 @@ export function OpticsTab({
           </h2>
           <span className="text-xs" style={{ color: 'var(--text-muted-on-canvas)' }}>
             {theme === 'light'
-              ? 'На белом фоне #F6F4F9 кнопки держат дымчатую основу rgba(28, 21, 40, 0.82)'
+              ? 'На велюровом фоне #ECE3E6 кнопки держат дымчатую основу rgba(28, 21, 40, 0.82)'
               : 'На тёмном фоне #120E1A объём строится только внутренним светом'}
           </span>
         </div>

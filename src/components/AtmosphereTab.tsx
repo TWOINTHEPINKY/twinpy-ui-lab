@@ -30,7 +30,7 @@ export function AtmosphereTab({
 
   const handleCopyFilterCss = () => {
     const cssText = `--twinpy-grain: ${grainPercent}%; --twinpy-halo: ${haloPercent}%; --bg-main: ${
-      theme === 'dark' ? '#120E1A' : '#F6F4F9'
+      theme === 'dark' ? '#120E1A' : '#ECE3E6'
     }; --bg-surface: #1C1528; --accent: #E86BA8;`;
     onCopyValue('atmosphere-css', cssText);
   };
@@ -96,7 +96,7 @@ export function AtmosphereTab({
                 className="rounded-full px-4 py-2 text-xs font-semibold"
               >
                 <Sun className="h-3.5 w-3.5 text-[#E86BA8]" />
-                <span>Светлая #F6F4F9</span>
+                <span>Светлая #ECE3E6</span>
               </OpticalButton>
             </div>
           </div>
@@ -116,7 +116,7 @@ export function AtmosphereTab({
                   <p className="text-xs text-[#A58CA8]">
                     {theme === 'dark'
                       ? 'Режим screen с тёплой розовой фактурой (старт 11%)'
-                      : 'Мягкая бумага в режиме multiply (около 6%)'}
+                      : 'Тёмно-сливовый шум #2E1E3A в режиме multiply (~0.08)'}
                   </p>
                 </div>
                 <span className="text-xl font-bold tabular-nums text-[#E86BA8]">
