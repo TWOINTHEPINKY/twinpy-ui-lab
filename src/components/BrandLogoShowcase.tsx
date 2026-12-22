@@ -191,7 +191,7 @@ export function BrandLogoShowcase({
               Симметричная шапка с крупным центральным логотипом
             </h3>
             <p className="text-xs leading-relaxed text-[#A58CA8]">
-              Наведите курсор на центральный хитбокс <code className="text-[#F2E4EE]">w-[220px]</code> — слитные ртутные буквы «t» и «inpy» плавно стянутся в центр, проявляя чистую монограмму.
+              Наведите курсор на центральный 3D-логотип — буквы «t» и «inpy» плавно съедутся в центр, проявляя крупную прозрачную монограмму в широком розовом ореоле.
             </p>
           </div>
 
@@ -234,7 +234,7 @@ export function BrandLogoShowcase({
           }}
         >
           <div
-            className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-[22px] px-3 py-2.5 backdrop-blur-xl sm:gap-4 sm:px-5"
+            className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-[22px] px-3 py-1.5 backdrop-blur-xl sm:gap-4 sm:px-5 sm:py-2"
             style={{
               backgroundColor: 'rgba(28, 21, 40, 0.92)',
               boxShadow: `inset 0 1px 0 rgba(242, 228, 238, 0.1), 0 14px 36px rgba(8, 5, 14, 0.42), 0 0 28px rgba(232, 107, 168, ${(
@@ -312,7 +312,7 @@ export function BrandLogoShowcase({
           </div>
         </div>
 
-        {/* Browser Tab Mockups (16x16 Favicon using Clean Mercury Render on Dark & Light Velour) */}
+        {/* Browser Tab Mockups (16x16 Favicon using Clean Transparent PNG Monogram without dark square backing) */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {/* Dark Browser Tab */}
           <div
@@ -328,10 +328,8 @@ export function BrandLogoShowcase({
             <div className="flex min-w-0 items-center gap-2.5">
               <MercuryRenderImage
                 variant="clean"
-                className="h-4 w-4 shrink-0 rounded-[4px]"
-                imgClassName="scale-[1.45]"
-                screenBlend
-                radialMask
+                className="h-4 w-4 shrink-0"
+                imgClassName="scale-[1.12]"
                 alt="Фавиконка tWinpy 16×16 на тёмной вкладке"
               />
               <span className="truncate text-xs font-medium text-[#F2E4EE]">
@@ -357,19 +355,16 @@ export function BrandLogoShowcase({
             }}
           >
             <div className="flex min-w-0 items-center gap-2.5">
-              {/* Crisp 16x16 dark-plum micro-tile so liquid mercury stays unmistakable on light velour tab */}
               <div
-                className="flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#120E1A]"
+                className="flex h-4 w-4 shrink-0 items-center justify-center"
                 style={{
-                  boxShadow: '0 1px 3px rgba(28, 21, 40, 0.28)',
+                  filter: 'drop-shadow(0 0.75px 1.5px rgba(28, 21, 40, 0.45))',
                 }}
               >
                 <MercuryRenderImage
                   variant="clean"
                   className="h-4 w-4"
-                  imgClassName="scale-[1.42]"
-                  screenBlend
-                  radialMask={false}
+                  imgClassName="scale-[1.12]"
                   alt="Фавиконка tWinpy 16×16 на светлой вкладке"
                 />
               </div>

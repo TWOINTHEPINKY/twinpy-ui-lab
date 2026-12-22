@@ -1,8 +1,10 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import type { ThemeMode } from '../data/sandboxData';
 
-export const MERCURY_CLEAN_IMG = '/assets/aistudio/twinpy-mercury-clean_335d187f.jpg';
+export const MERCURY_WORDMARK_IMG = '/assets/aistudio/twinpy-wordmark_01214512.jpg';
+export const MERCURY_CLEAN_TRANSPARENT_PNG =
+  '/assets/aistudio/twinpy-mercury-clean-transparent_c39c4004.png';
 export const MERCURY_AVATAR_IMG = '/assets/aistudio/twinpy-mercury-avatar_3233f3b2.jpg';
 
 // Continuous single-line liquid mercury monogram path (kept for SVG code export)
@@ -70,24 +72,24 @@ interface MercuryRenderImageProps {
 export function MercuryRenderImage({
   variant,
   className = 'h-12 w-14',
-  imgClassName = 'scale-[1.34]',
-  screenBlend = true,
-  radialMask = true,
+  imgClassName = 'scale-[1.26]',
+  screenBlend = false,
+  radialMask = false,
   alt = 'Жидкая ртутная монограмма tWinpy',
 }: MercuryRenderImageProps) {
-  const src = variant === 'clean' ? MERCURY_CLEAN_IMG : MERCURY_AVATAR_IMG;
+  const src = variant === 'clean' ? MERCURY_CLEAN_TRANSPARENT_PNG : MERCURY_AVATAR_IMG;
   const maskStyle = radialMask
     ? {
         WebkitMaskImage:
-          'radial-gradient(circle at 50% 50%, #000 44%, rgba(0,0,0,0.88) 58%, transparent 78%)',
+          'radial-gradient(circle at 50% 50%, #000 50%, rgba(0,0,0,0.88) 64%, transparent 86%)',
         maskImage:
-          'radial-gradient(circle at 50% 50%, #000 44%, rgba(0,0,0,0.88) 58%, transparent 78%)',
+          'radial-gradient(circle at 50% 50%, #000 50%, rgba(0,0,0,0.88) 64%, transparent 86%)',
       }
     : undefined;
 
   return (
     <div
-      className={`pointer-events-none relative flex items-center justify-center overflow-hidden ${className}`}
+      className={`pointer-events-none relative flex items-center justify-center ${className}`}
       style={{
         ...(screenBlend ? { mixBlendMode: 'screen' as const } : {}),
         ...maskStyle,
@@ -97,11 +99,26 @@ export function MercuryRenderImage({
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"
-        className={`h-full w-full object-cover object-center select-none ${imgClassName}`}
+        className={`h-full w-full object-contain object-center select-none ${imgClassName}`}
       />
     </div>
   );
 }
+
+// Seamless 3-part polygon clip-paths matching twinpy-wordmark_01214512.jpg letter contours:
+// Left "t" (0..23.6%), Middle "W" including upper-right sweep above "i" dot (23.6..51.5% top / 45.2% bottom), Right "inpy" (remaining)
+const WORDMARK_SLICE_T = 'polygon(0% 0%, 23.6% 0%, 23.6% 100%, 0% 100%)';
+const WORDMARK_SLICE_W =
+  'polygon(23.6% 0%, 51.5% 0%, 51.5% 28.5%, 45.2% 33%, 45.2% 100%, 23.6% 100%)';
+const WORDMARK_SLICE_INPY =
+  'polygon(51.5% 0%, 100% 0%, 100% 100%, 45.2% 100%, 45.2% 33%, 51.5% 28.5%)';
+
+const OVAL_MASK_STYLE = {
+  WebkitMaskImage:
+    'radial-gradient(ellipse 46% 42% at 50% 50%, #000 62%, rgba(0,0,0,0.85) 75%, transparent 94%)',
+  maskImage:
+    'radial-gradient(ellipse 46% 42% at 50% 50%, #000 62%, rgba(0,0,0,0.85) 75%, transparent 94%)',
+};
 
 interface MercuryInteractiveWordmarkProps {
   size?: 'hero' | 'navbar';
@@ -118,63 +135,23 @@ export function MercuryInteractiveWordmark({
   ariaLabel = 'tWinpy — логотип',
 }: MercuryInteractiveWordmarkProps) {
   const [hovered, setHovered] = useState(false);
-  const uid = useId().replace(/:/g, '');
-  const gradId = `word-chrome-${uid}`;
-  const specFilterId = `word-spec-${uid}`;
-
-  const tRef = useRef<SVGTextElement | null>(null);
-  const wRef = useRef<SVGTextElement | null>(null);
-  const inpyRef = useRef<SVGTextElement | null>(null);
 
   const isHero = size === 'hero';
-  const fontSize = isHero ? 36 : 29;
-  const vbWidth = isHero ? 160 : 136;
-  const vbHeight = isHero ? 58 : 48;
-  const baselineY = isHero ? 38 : 32;
 
-  const [widths, setWidths] = useState<{ t: number; w: number; inpy: number }>(() =>
-    isHero ? { t: 12.6, w: 34.4, inpy: 67.8 } : { t: 10.2, w: 27.8, inpy: 54.6 }
-  );
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      if (!tRef.current || !wRef.current || !inpyRef.current) return;
-      const wt = tRef.current.getComputedTextLength();
-      const ww = wRef.current.getComputedTextLength();
-      const wi = inpyRef.current.getComputedTextLength();
-      if (wt > 0 && ww > 0 && wi > 0) {
-        setWidths({ t: wt, w: ww, inpy: wi });
-      }
-    };
-
-    measure();
-    if (typeof document !== 'undefined' && document.fonts?.ready) {
-      let active = true;
-      document.fonts.ready.then(() => {
-        if (active) measure();
-      });
-      return () => {
-        active = false;
-      };
-    }
-    return undefined;
-  }, [fontSize]);
-
-  // Tightly kerned seamless spacing across t | W | inpy (zero gap between tW and inpy)
-  const kernTW = isHero ? -0.9 : -0.7;
-  const kernWI = isHero ? -1.4 : -1.1;
-  const totalWidth = widths.t + kernTW + widths.w + kernWI + widths.inpy;
-  const xT = (vbWidth - totalWidth) / 2;
-  const xW = xT + widths.t + kernTW;
-  const xInpy = xW + widths.w + kernWI;
-
+  // Stationary hitbox covering the full central zone of the header
   const hitboxClass = isHero
-    ? 'relative flex h-[56px] w-[184px] sm:w-[220px] items-center justify-center py-2 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E86BA8]'
+    ? 'relative flex h-[66px] w-[204px] sm:h-[74px] sm:w-[258px] md:w-[288px] items-center justify-center py-1 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E86BA8]'
     : 'relative flex h-[44px] w-[144px] items-center justify-center py-1 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E86BA8]';
 
-  const tShift = isHero ? 26 : 19;
-  const inpyShift = isHero ? -36 : -26;
-  const glowAlpha = (0.45 + 0.35 * haloRatio).toFixed(2);
+  // Aspect-locked (~2.35:1) render wrapper so all 3 clipped parts cover the center cleanly without squishing
+  const renderBoxClass = isHero
+    ? 'pointer-events-none relative h-[84px] w-[198px] sm:h-[98px] sm:w-[230px] md:h-[108px] md:w-[254px] shrink-0'
+    : 'pointer-events-none relative h-[56px] w-[132px] shrink-0';
+
+  const tShift = isHero ? 36 : 20;
+  const inpyShift = isHero ? -46 : -26;
+  const haloAlphaStrong = (0.44 + 0.34 * haloRatio).toFixed(2);
+  const haloAlphaMid = (0.20 + 0.20 * haloRatio).toFixed(2);
 
   return (
     <button
@@ -193,164 +170,116 @@ export function MercuryInteractiveWordmark({
       className={hitboxClass}
       aria-label={ariaLabel}
     >
-      {/* Resting unified tWinpy wordmark with real SVG feSpecularLighting liquid mercury filter */}
-      <svg
-        viewBox={`0 0 ${vbWidth} ${vbHeight}`}
-        fill="none"
-        className={`pointer-events-none overflow-visible ${
-          isHero ? 'h-[52px] w-[156px]' : 'h-[40px] w-[124px]'
+      {/* Wide soft #E86BA8 pink halo blooming across the full width of the retracted wordmark */}
+      <motion.div
+        initial={false}
+        animate={{
+          opacity: hovered ? 1 : 0,
+          scale: hovered ? 1.04 : 0.72,
+        }}
+        transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+        className={`pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full blur-md ${
+          isHero
+            ? 'h-[62px] w-[220px] sm:h-[70px] sm:w-[276px]'
+            : 'h-[40px] w-[138px]'
         }`}
+        style={{
+          background: `radial-gradient(ellipse 52% 48% at 50% 50%, rgba(232, 107, 168, ${haloAlphaStrong}) 0%, rgba(232, 107, 168, ${haloAlphaMid}) 46%, rgba(232, 107, 168, 0) 76%)`,
+        }}
         aria-hidden="true"
+      />
+
+      {/* Wide 3D liquid-mercury wordmark render (screen blend + soft oval mask, split by clip-path into t | W | inpy) */}
+      <div
+        className={renderBoxClass}
+        style={{
+          mixBlendMode: 'screen',
+          ...OVAL_MASK_STYLE,
+        }}
       >
-        <defs>
-          <linearGradient
-            id={gradId}
-            x1="0"
-            y1="8"
-            x2="0"
-            y2={String(vbHeight - 8)}
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="28%" stopColor="#F5DCEB" />
-            <stop offset="62%" stopColor="#E86BA8" />
-            <stop offset="86%" stopColor="#8F3F6E" />
-            <stop offset="100%" stopColor="#F5DCEB" />
-          </linearGradient>
-
-          <filter id={specFilterId} x="-45%" y="-45%" width="190%" height="190%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="1.75" result="bump" />
-            <feSpecularLighting
-              in="bump"
-              surfaceScale="4.5"
-              specularConstant="1.4"
-              specularExponent="26"
-              lightingColor="#FFFFFF"
-              result="spec"
-            >
-              <fePointLight x={vbWidth * 0.45} y="-28" z="82" />
-            </feSpecularLighting>
-            <feComposite in="spec" in2="SourceAlpha" operator="in" result="specClip" />
-
-            <feOffset in="SourceAlpha" dx="0.6" dy="2.1" result="shadowOff" />
-            <feFlood floodColor="#1C1528" floodOpacity="0.88" result="plumColor" />
-            <feComposite in="plumColor" in2="shadowOff" operator="in" result="plumShadow" />
-
-            <feGaussianBlur in="SourceAlpha" stdDeviation="3.1" result="pinkBlur" />
-            <feFlood floodColor="#E86BA8" floodOpacity="0.54" result="pinkColor" />
-            <feComposite in="pinkColor" in2="pinkBlur" operator="in" result="pinkGlow" />
-
-            <feMerge>
-              <feMergeNode in="pinkGlow" />
-              <feMergeNode in="plumShadow" />
-              <feMergeNode in="SourceGraphic" />
-              <feMergeNode in="specClip" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        {/* Left "t" */}
-        <motion.g
+        {/* Slice 1: "t" sliding RIGHT into center on hover */}
+        <motion.div
           initial={false}
           animate={{
             x: hovered ? tShift : 0,
             opacity: hovered ? 0 : 1,
-            filter: hovered ? 'blur(3px)' : 'blur(0px)',
+            scale: hovered ? 0.88 : 1,
+            filter: hovered ? 'blur(4px)' : 'blur(0px)',
           }}
           transition={{ type: 'spring', stiffness: 320, damping: 26, mass: 0.85 }}
-          className="pointer-events-none"
+          className="pointer-events-none absolute inset-0"
+          style={{ clipPath: WORDMARK_SLICE_T }}
         >
-          <text
-            ref={tRef}
-            x={xT}
-            y={baselineY}
-            fill={`url(#${gradId})`}
-            filter={`url(#${specFilterId})`}
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize,
-              fontWeight: 700,
-            }}
-          >
-            t
-          </text>
-        </motion.g>
+          <img
+            src={MERCURY_WORDMARK_IMG}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-contain object-center select-none"
+          />
+        </motion.div>
 
-        {/* Center "W" */}
-        <motion.g
+        {/* Slice 2: "W" dissolving smoothly in the center */}
+        <motion.div
           initial={false}
           animate={{
-            scale: hovered ? 0.8 : 1,
+            scale: hovered ? 0.82 : 1,
             opacity: hovered ? 0 : 1,
-            filter: hovered ? 'blur(2.5px)' : 'blur(0px)',
+            filter: hovered ? 'blur(3px)' : 'blur(0px)',
           }}
           transition={{ type: 'spring', stiffness: 330, damping: 26 }}
-          style={{ transformOrigin: `${xW + widths.w / 2}px ${baselineY - 12}px` }}
-          className="pointer-events-none"
+          className="pointer-events-none absolute inset-0"
+          style={{ clipPath: WORDMARK_SLICE_W }}
         >
-          <text
-            ref={wRef}
-            x={xW}
-            y={baselineY}
-            fill={`url(#${gradId})`}
-            filter={`url(#${specFilterId})`}
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize,
-              fontWeight: 700,
-            }}
-          >
-            W
-          </text>
-        </motion.g>
+          <img
+            src={MERCURY_WORDMARK_IMG}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-contain object-center select-none"
+          />
+        </motion.div>
 
-        {/* Right "inpy" */}
-        <motion.g
+        {/* Slice 3: "inpy" sliding LEFT into center on hover */}
+        <motion.div
           initial={false}
           animate={{
             x: hovered ? inpyShift : 0,
             opacity: hovered ? 0 : 1,
-            filter: hovered ? 'blur(3px)' : 'blur(0px)',
+            scale: hovered ? 0.88 : 1,
+            filter: hovered ? 'blur(4px)' : 'blur(0px)',
           }}
           transition={{ type: 'spring', stiffness: 320, damping: 26, mass: 0.85 }}
-          className="pointer-events-none"
+          className="pointer-events-none absolute inset-0"
+          style={{ clipPath: WORDMARK_SLICE_INPY }}
         >
-          <text
-            ref={inpyRef}
-            x={xInpy}
-            y={baselineY}
-            fill={`url(#${gradId})`}
-            filter={`url(#${specFilterId})`}
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize,
-              fontWeight: 700,
-            }}
-          >
-            inpy
-          </text>
-        </motion.g>
-      </svg>
+          <img
+            src={MERCURY_WORDMARK_IMG}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-contain object-center select-none"
+          />
+        </motion.div>
+      </div>
 
-      {/* Folded center render: official clean liquid-mercury render (NO droplets, screen blend + radial mask) */}
+      {/* Folded center mark: Transparent PNG monogram at full header height */}
       <motion.div
         initial={false}
         animate={{
-          scale: hovered ? 1.06 : 0.72,
+          scale: hovered ? 1.04 : 0.72,
           opacity: hovered ? 1 : 0,
           filter: hovered
-            ? `blur(0px) drop-shadow(0 0 16px rgba(232, 107, 168, ${glowAlpha}))`
+            ? `blur(0px) drop-shadow(0 0 14px rgba(232, 107, 168, ${haloAlphaStrong}))`
             : 'blur(3px) drop-shadow(0 0 0px rgba(232, 107, 168, 0))',
         }}
         transition={{ type: 'spring', stiffness: 340, damping: 25, mass: 0.8 }}
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
       >
-        <MercuryRenderImage
-          variant="clean"
-          className={isHero ? 'h-[54px] w-[72px]' : 'h-[40px] w-[52px]'}
-          imgClassName="scale-[1.36]"
-          screenBlend
-          radialMask
+        <img
+          src={MERCURY_CLEAN_TRANSPARENT_PNG}
+          alt="Монограмма tWinpy"
+          referrerPolicy="no-referrer"
+          className={`pointer-events-none w-auto object-contain select-none ${
+            isHero ? 'h-[58px] sm:h-[66px]' : 'h-[38px]'
+          }`}
         />
       </motion.div>
     </button>
