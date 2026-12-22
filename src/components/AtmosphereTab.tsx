@@ -1,6 +1,7 @@
 import { Check, Copy, Moon, RotateCcw, Sun } from 'lucide-react';
 import { getThemeSwatches, type ThemeMode } from '../data/sandboxData';
 import { OpticalButton } from './OpticalControls';
+import { BrandLogoShowcase } from './BrandLogoShowcase';
 
 interface AtmosphereTabProps {
   theme: ThemeMode;
@@ -207,6 +208,15 @@ export function AtmosphereTab({
           </div>
         </div>
       </section>
+
+      {/* Brand & Final SVG Logo Fitting Showcase */}
+      <BrandLogoShowcase
+        theme={theme}
+        onThemeChange={onThemeChange}
+        haloPercent={haloPercent}
+        copiedToken={copiedToken}
+        onCopySvg={onCopyValue}
+      />
 
       {/* Clickable Palette Swatches */}
       <section aria-labelledby="palette-grid-heading" className="space-y-6">

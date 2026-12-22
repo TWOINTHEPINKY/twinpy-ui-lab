@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Moon, Sun } from 'lucide-react';
 import type { DemoLocale, SandboxTab, ThemeMode } from '../data/sandboxData';
+import { MercuryInteractiveWordmark } from './LiquidMercuryLogo';
 
 interface TopControlBarProps {
   activeTab: SandboxTab;
@@ -29,7 +30,6 @@ export function TopControlBar({
   onDemoLocaleChange,
 }: TopControlBarProps) {
   const haloRatio = haloPercent / 100;
-  const glowAlpha = (haloRatio * 0.56).toFixed(3);
 
   return (
     <header
@@ -42,33 +42,20 @@ export function TopControlBar({
         ).toFixed(3)})`,
       }}
     >
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-4 py-2.5 sm:px-6 lg:flex-nowrap">
-        {/* Brand Wordmark */}
-        <button
-          type="button"
-          onClick={() => {
-            onTabChange('atmosphere');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className="shrink-0 whitespace-nowrap text-[22px] font-bold tracking-[0.06em] select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E86BA8]"
-          style={{
-            fontFamily: 'var(--font-display)',
-            color: '#F2E4EE',
-          }}
-          aria-label="tWinpy"
-        >
-          t
-          <span
-            className="inline-block transition-all duration-200"
-            style={{
-              color: '#E86BA8',
-              textShadow: `0 0 20px rgba(232, 107, 168, ${glowAlpha}), 0 0 7px rgba(232, 107, 168, ${glowAlpha})`,
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-4 py-2 sm:px-6 lg:flex-nowrap">
+        {/* Liquid Pink-Silver Mercury Brand Wordmark (with hover fold) */}
+        <div className="shrink-0">
+          <MercuryInteractiveWordmark
+            size="navbar"
+            theme="dark"
+            haloRatio={haloRatio}
+            onClick={() => {
+              onTabChange('atmosphere');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-          >
-            W
-          </span>
-          inpy
-        </button>
+            ariaLabel="tWinpy"
+          />
+        </div>
 
         {/* Unified Glass Dock Navigation (4 Tabs with Gliding Pink Glass Capsule) */}
         <nav

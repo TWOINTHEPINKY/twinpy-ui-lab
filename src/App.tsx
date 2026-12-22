@@ -189,10 +189,12 @@ export default function App() {
             }}
           >
             <Check className="h-4 w-4 shrink-0 text-[#E86BA8]" />
-            <span>
+            <span className="max-w-[280px] truncate">
               Скопировано:{' '}
               <strong className="font-semibold text-[#E86BA8]">
-                {copiedState.value}
+                {copiedState.value.startsWith('<svg')
+                  ? 'SVG-код логотипа tWinpy'
+                  : copiedState.value}
               </strong>
             </span>
           </div>
