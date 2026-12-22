@@ -12,15 +12,14 @@ import {
   BLADE_RUNNER_CRITERIA,
   BLADE_RUNNER_DOSSIER,
   type DemoLocale,
-  type FontMode,
   type ThemeMode,
 } from '../data/sandboxData';
 import { Cassette3DAssembly } from './Cassette3DAssembly';
+import { OpticalButton } from './OpticalControls';
 
 interface CassettePageProps {
   theme: ThemeMode;
-  fontMode: FontMode;
-  glowPercent: number;
+  haloPercent: number;
   demoLocale: DemoLocale;
 }
 
@@ -39,8 +38,7 @@ const PHASE_META = [
 
 export function CassettePage({
   theme,
-  fontMode,
-  glowPercent,
+  haloPercent,
   demoLocale,
 }: CassettePageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -179,7 +177,7 @@ export function CassettePage({
 
   const content = BLADE_RUNNER_CONTENT[demoLocale];
   const dossier = BLADE_RUNNER_DOSSIER[demoLocale];
-  const glowAlpha = ((glowPercent / 100) * 0.42).toFixed(3);
+  const haloAlpha = ((haloPercent / 100) * 0.44).toFixed(3);
 
   const weightedTotal = useMemo(() => {
     const sum = BLADE_RUNNER_CRITERIA.reduce((acc, item) => {
@@ -218,10 +216,14 @@ export function CassettePage({
   const isMenuInteractive = scrollPercent >= 82;
 
   return (
-    <div ref={containerRef} className="relative h-[340vh]">
+    <div
+      ref={containerRef}
+      className="relative h-[340vh] antialiased"
+      style={{ fontFamily: 'var(--font-display)' }}
+    >
       {/* Sticky Centered 3D Stage */}
       <div
-        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden pt-[100px] pb-14 sm:pt-[92px] xl:pt-[60px]"
+        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden pt-[100px] pb-16 sm:pt-[92px] xl:pt-[60px]"
         style={{ perspective: isSharpFlat ? 'none' : '1400px' }}
       >
         {/* Subtle ambient radial vignette behind the 3D object */}
@@ -230,32 +232,34 @@ export function CassettePage({
           style={{
             background:
               theme === 'dark'
-                ? `radial-gradient(circle at 50% 48%, rgba(232, 107, 168, ${((glowPercent / 100) * 0.14).toFixed(3)}) 0%, rgba(28, 21, 40, 0.25) 45%, transparent 72%)`
-                : `radial-gradient(circle at 50% 48%, rgba(232, 107, 168, ${((glowPercent / 100) * 0.16).toFixed(3)}) 0%, rgba(28, 21, 40, 0.05) 48%, transparent 74%)`,
+                ? `radial-gradient(circle at 50% 48%, rgba(232, 107, 168, ${((haloPercent / 100) * 0.16).toFixed(3)}) 0%, rgba(28, 21, 40, 0.25) 45%, transparent 72%)`
+                : `radial-gradient(circle at 50% 48%, rgba(232, 107, 168, ${((haloPercent / 100) * 0.18).toFixed(3)}) 0%, rgba(28, 21, 40, 0.05) 48%, transparent 74%)`,
           }}
           aria-hidden="true"
         />
 
-        {/* Scroll Down Hint (visible in Phase 1) */}
+        {/* Phase 1 Intro Title + 1-line Hint (fades smoothly once scroll starts) */}
         <motion.div
           style={{ opacity: promptOpacity }}
-          className="pointer-events-none absolute top-20 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 text-xs font-medium xl:top-20"
+          className="pointer-events-none absolute inset-x-4 top-[110px] z-20 mx-auto flex max-w-xl flex-col items-center gap-2.5 text-center sm:top-[104px] xl:top-[76px]"
         >
-          <span
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border px-3.5 py-1.5"
-            style={{
-              fontFamily: 'var(--font-display)',
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border)',
-              color: 'var(--text-primary)',
-              boxShadow: 'var(--surface-shadow)',
-            }}
-          >
-            <ArrowDown
-              className="h-3.5 w-3.5 animate-bounce"
-              style={{ color: 'var(--accent)' }}
-            />
-            <span>Листайте вниз, чтобы вынуть кассету</span>
+          <div className="space-y-1">
+            <h1
+              className="text-xl font-bold tracking-tight sm:text-2xl"
+              style={{ color: 'var(--text-on-canvas)' }}
+            >
+              4. 3D-Кассета
+            </h1>
+            <p
+              className="text-xs leading-relaxed sm:text-sm"
+              style={{ color: 'var(--text-muted-on-canvas)' }}
+            >
+              Листайте вниз: футляр раскроется вправо, кассета выедет на первый план и откроет досье с оценкой.
+            </p>
+          </div>
+          <span className="twinpy-matte-plastic inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold text-[#F2E4EE]">
+            <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[#E86BA8]" />
+            <span>Листайте вниз</span>
           </span>
         </motion.div>
 
@@ -280,7 +284,7 @@ export function CassettePage({
           >
             <Cassette3DAssembly
               demoLocale={demoLocale}
-              glowPercent={glowPercent}
+              glowPercent={haloPercent}
               isSharpFlat={isSharpFlat}
               assemblyRotateY={assemblyRotateY}
               caseZ={caseZ}
@@ -292,7 +296,7 @@ export function CassettePage({
           </div>
         </motion.div>
 
-        {/* Phase 4: Full Movie Menu (Right on Desktop, Bottom on Mobile) */}
+        {/* Phase 4: Full Movie Menu in Soft Phase 2A Matte Plastic (Right on Desktop, Bottom on Mobile) */}
         <motion.aside
           aria-label="Досье фильма и интерактивная оценка"
           style={{
@@ -301,32 +305,13 @@ export function CassettePage({
             y: menuSlideY,
             pointerEvents: isMenuInteractive ? 'auto' : 'none',
           }}
-          className="absolute inset-x-4 bottom-16 z-20 mx-auto max-h-[52vh] overflow-y-auto rounded-2xl border p-5 transition-colors duration-300 sm:inset-x-6 lg:inset-x-auto lg:top-[calc(50%+10px)] lg:right-[max(1.5rem,calc((100vw-1280px)/2))] lg:bottom-auto lg:max-h-[calc(100vh-145px)] lg:w-[min(580px,45vw)] lg:-translate-y-1/2 lg:p-7"
+          className="twinpy-matte-plastic absolute inset-x-4 bottom-20 z-20 mx-auto max-h-[52vh] overflow-y-auto rounded-[28px] p-5 sm:inset-x-6 lg:inset-x-auto lg:top-[calc(50%+6px)] lg:right-[max(1.5rem,calc((100vw-1280px)/2))] lg:bottom-auto lg:max-h-[calc(100vh-152px)] lg:w-[min(590px,46vw)] lg:-translate-y-1/2 lg:p-7"
         >
-          {/* Surface background layer */}
-          <div
-            className="absolute inset-0 -z-10 rounded-2xl"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              boxShadow: 'var(--surface-shadow)',
-            }}
-            aria-hidden="true"
-          />
-
-          <div className="space-y-5" style={{ borderColor: 'var(--border)' }}>
+          <div className="space-y-5">
             {/* Dossier Header & Live TWINPY Score */}
-            <div
-              className="flex flex-wrap items-start justify-between gap-4 border-b pb-4"
-              style={{ borderColor: 'var(--border)' }}
-            >
-              <div className="space-y-1.5">
-                <div
-                  className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    color: 'var(--text-muted)',
-                  }}
-                >
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#A58CA8]">
                   <span>{content.year}</span>
                   <span aria-hidden="true">·</span>
                   <span>{content.director}</span>
@@ -334,63 +319,37 @@ export function CassettePage({
                   <span>{content.runtime}</span>
                 </div>
 
-                <h2
-                  className="text-xl font-bold tracking-tight sm:text-2xl"
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    color: 'var(--text-primary)',
-                  }}
-                >
+                <h2 className="text-xl font-bold tracking-tight text-[#F2E4EE] sm:text-2xl">
                   {content.title}
                 </h2>
 
-                {/* Passport "Отдушины" Tags */}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs">
-                  <span
-                    className="font-semibold"
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      color: 'var(--accent)',
-                    }}
-                  >
+                {/* Soft Rounded Passport "Отдушины" Chips */}
+                <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs">
+                  <span className="font-semibold text-[#E86BA8]">
                     {dossier.passportLabel}:
                   </span>
-                  {dossier.passportTags.map((tag, idx) => (
+                  {dossier.passportTags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-2"
+                      className="rounded-full bg-[#120E1A]/80 px-3 py-1 text-xs font-medium text-[#F2E4EE]"
                       style={{
-                        fontFamily: 'var(--font-display)',
-                        color: 'var(--text-primary)',
+                        boxShadow: 'inset 0 1px 0 rgba(242, 228, 238, 0.1)',
                       }}
                     >
-                      {idx > 0 && (
-                        <span aria-hidden="true" style={{ color: 'var(--accent)' }}>
-                          /
-                        </span>
-                      )}
-                      <span className="border-b border-[#E86BA8]/35 pb-0.5">{tag}</span>
+                      {tag}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="shrink-0 text-left sm:text-right">
-                <div
-                  className="text-[11px] font-medium"
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    color: 'var(--text-muted)',
-                  }}
-                >
+              <div className="shrink-0 rounded-2xl bg-[#120E1A]/75 px-4 py-2.5 text-left sm:text-right">
+                <div className="text-[11px] font-medium text-[#A58CA8]">
                   {dossier.scoringLabel}
                 </div>
                 <div
-                  className="text-3xl font-bold leading-tight tabular-nums sm:text-4xl"
+                  className="text-3xl font-bold leading-tight tabular-nums text-[#E86BA8] sm:text-4xl"
                   style={{
-                    fontFamily: 'var(--font-display)',
-                    color: 'var(--accent)',
-                    textShadow: `0 0 20px rgba(232, 107, 168, ${glowAlpha})`,
+                    textShadow: `0 0 22px rgba(232, 107, 168, ${haloAlpha})`,
                   }}
                 >
                   {weightedTotal.toFixed(2)}
@@ -399,62 +358,30 @@ export function CassettePage({
             </div>
 
             {/* Synopsis */}
-            <div className="space-y-1.5">
-              <h3
-                className="text-xs font-semibold tracking-wide"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  color: 'var(--text-muted)',
-                }}
-              >
+            <div className="space-y-1.5 rounded-2xl bg-[#120E1A]/65 p-4">
+              <h3 className="text-xs font-semibold tracking-wide text-[#A58CA8]">
                 {dossier.synopsisLabel}
               </h3>
-              <p
-                className="text-sm leading-relaxed"
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  color: 'var(--text-primary)',
-                  letterSpacing: fontMode === 'jura-only' ? '0.01em' : '0.004em',
-                }}
-              >
+              <p className="text-sm leading-relaxed text-[#F2E4EE]/92">
                 {dossier.synopsis}
               </p>
             </div>
 
             {/* Cast */}
-            <div className="space-y-2">
-              <h3
-                className="text-xs font-semibold tracking-wide"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  color: 'var(--text-muted)',
-                }}
-              >
+            <div className="space-y-2.5">
+              <h3 className="text-xs font-semibold tracking-wide text-[#A58CA8]">
                 {dossier.castLabel}
               </h3>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {dossier.cast.map((actor) => (
                   <div
                     key={actor.name}
-                    className="border-b pb-1.5"
-                    style={{ borderColor: 'rgba(232, 107, 168, 0.1)' }}
+                    className="rounded-2xl bg-[#120E1A]/65 px-3 py-2"
                   >
-                    <div
-                      className="truncate text-xs font-semibold"
-                      style={{
-                        fontFamily: 'var(--font-display)',
-                        color: 'var(--text-primary)',
-                      }}
-                    >
+                    <div className="truncate text-xs font-semibold text-[#F2E4EE]">
                       {actor.name}
                     </div>
-                    <div
-                      className="truncate text-[11px]"
-                      style={{
-                        fontFamily: 'var(--font-body)',
-                        color: 'var(--text-muted)',
-                      }}
-                    >
+                    <div className="truncate text-[11px] text-[#A58CA8]">
                       {actor.role}
                     </div>
                   </div>
@@ -463,88 +390,55 @@ export function CassettePage({
             </div>
 
             {/* 8-Slider Interactive TWINPY Calculator */}
-            <div
-              className="space-y-3 border-t pt-4"
-              style={{ borderColor: 'var(--border)' }}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <h3
-                  className="text-xs font-semibold tracking-wide"
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    color: 'var(--text-muted)',
-                  }}
-                >
+            <div className="space-y-3.5 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs font-semibold tracking-wide text-[#A58CA8]">
                   Интерактивная оценка TWINPY (шаг 0.05)
                 </h3>
-                <button
-                  type="button"
+                <OpticalButton
                   onClick={resetScores}
-                  className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors hover:border-[#E86BA8]/50 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E86BA8]"
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    backgroundColor: '#120E1A',
-                    borderColor: 'var(--border)',
-                    color: 'var(--text-primary)',
-                  }}
+                  className="rounded-full px-3.5 py-1.5 text-[11px] font-semibold"
                 >
-                  <RotateCcw className="h-3 w-3" style={{ color: 'var(--accent)' }} />
+                  <RotateCcw className="h-3 w-3 text-[#E86BA8]" />
                   <span>Сбросить (4.78)</span>
-                </button>
+                </OpticalButton>
               </div>
 
-              <div className="grid grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {BLADE_RUNNER_CRITERIA.map((criterion) => {
                   const value = scores[criterion.id] ?? criterion.defaultScore;
                   const fillPercent = ((value - 1) / 4) * 100;
                   const weightPct = Math.round(criterion.weight * 100);
 
                   return (
-                    <div key={criterion.id} className="space-y-1">
+                    <div
+                      key={criterion.id}
+                      className="space-y-1.5 rounded-2xl bg-[#120E1A]/65 p-3"
+                    >
                       <div className="flex items-baseline justify-between gap-2">
                         <label
                           htmlFor={`cassette-slider-${criterion.id}`}
-                          className="text-xs font-semibold"
-                          style={{
-                            fontFamily: 'var(--font-display)',
-                            color: 'var(--text-primary)',
-                          }}
+                          className="text-xs font-semibold text-[#F2E4EE]"
                         >
                           {criterion.label[demoLocale]}{' '}
-                          <span
-                            className="font-normal tabular-nums"
-                            style={{ color: 'var(--text-muted)' }}
-                          >
+                          <span className="font-normal tabular-nums text-[#A58CA8]">
                             {weightPct}%
                           </span>
                         </label>
-                        <span
-                          className="text-xs font-bold tabular-nums"
-                          style={{
-                            fontFamily: 'var(--font-display)',
-                            color: 'var(--accent)',
-                          }}
-                        >
+                        <span className="text-xs font-bold tabular-nums text-[#E86BA8]">
                           {value.toFixed(2)}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <button
-                          type="button"
+                        <OpticalButton
                           onClick={() => updateCriterion(criterion.id, value - 0.05)}
                           disabled={value <= 1}
                           aria-label={`Уменьшить ${criterion.label[demoLocale]}`}
-                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded border text-[11px] font-semibold disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-                          style={{
-                            fontFamily: 'var(--font-display)',
-                            backgroundColor: '#120E1A',
-                            borderColor: 'var(--border)',
-                            color: 'var(--text-primary)',
-                          }}
+                          className="h-7 w-7 shrink-0 rounded-full text-xs font-semibold disabled:opacity-35"
                         >
                           −
-                        </button>
+                        </OpticalButton>
                         <input
                           id={`cassette-slider-${criterion.id}`}
                           type="range"
@@ -560,21 +454,14 @@ export function CassettePage({
                             background: `linear-gradient(to right, #E86BA8 0%, #E86BA8 ${fillPercent}%, #281E38 ${fillPercent}%, #281E38 100%)`,
                           }}
                         />
-                        <button
-                          type="button"
+                        <OpticalButton
                           onClick={() => updateCriterion(criterion.id, value + 0.05)}
                           disabled={value >= 5}
                           aria-label={`Увеличить ${criterion.label[demoLocale]}`}
-                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded border text-[11px] font-semibold disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-                          style={{
-                            fontFamily: 'var(--font-display)',
-                            backgroundColor: '#120E1A',
-                            borderColor: 'var(--border)',
-                            color: 'var(--text-primary)',
-                          }}
+                          className="h-7 w-7 shrink-0 rounded-full text-xs font-semibold disabled:opacity-35"
                         >
                           +
-                        </button>
+                        </OpticalButton>
                       </div>
                     </div>
                   );
@@ -584,27 +471,19 @@ export function CassettePage({
           </div>
         </motion.aside>
 
-        {/* Scroll Progress Indicator (0%–100%) & Quick Phase Navigation */}
+        {/* Scroll Progress Indicator & Gliding Phase Dock */}
         <div className="pointer-events-auto absolute inset-x-4 bottom-3 z-30 mx-auto max-w-[780px] sm:bottom-4">
           <div
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 backdrop-blur-md"
+            className="twinpy-matte-plastic flex flex-wrap items-center justify-between gap-3 rounded-full px-5 py-2.5 backdrop-blur-xl"
             style={{
-              backgroundColor: 'rgba(28, 21, 40, 0.92)',
-              borderColor: 'var(--border)',
-              boxShadow: 'var(--surface-shadow)',
+              backgroundColor: 'rgba(28, 21, 40, 0.88)',
             }}
           >
             <div className="flex items-center gap-2.5 text-xs">
-              <span
-                className="font-semibold tabular-nums"
-                style={{ fontFamily: 'var(--font-display)', color: 'var(--accent)' }}
-              >
+              <span className="font-semibold tabular-nums text-[#E86BA8]">
                 Фаза {activePhase.id}/4
               </span>
-              <span
-                className="hidden sm:inline"
-                style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}
-              >
+              <span className="hidden font-medium text-[#F2E4EE] sm:inline">
                 {activePhase.label}
               </span>
             </div>
@@ -616,12 +495,16 @@ export function CassettePage({
                   style={{
                     scaleX: progressBarScaleX,
                     backgroundColor: '#E86BA8',
-                    boxShadow: `0 0 12px rgba(232, 107, 168, ${glowAlpha})`,
+                    boxShadow: `0 0 12px rgba(232, 107, 168, ${haloAlpha})`,
                   }}
                 />
               </div>
 
-              <div className="hidden items-center gap-1 md:flex">
+              <div
+                className="twinpy-lens-group hidden md:inline-flex"
+                role="group"
+                aria-label="Переход к фазе скролла"
+              >
                 {PHASE_META.map((phase) => {
                   const isCurrent = activePhase.id === phase.id;
                   return (
@@ -629,26 +512,26 @@ export function CassettePage({
                       key={phase.id}
                       type="button"
                       onClick={() => jumpToProgress(phase.targetProgress)}
-                      className="rounded px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E86BA8]"
+                      className="relative z-10 rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E86BA8]"
                       style={{
-                        fontFamily: 'var(--font-display)',
-                        backgroundColor: isCurrent
-                          ? 'rgba(232, 107, 168, 0.18)'
-                          : 'transparent',
-                        color: isCurrent ? 'var(--accent)' : 'var(--text-muted)',
+                        color: isCurrent ? '#F2E4EE' : '#A58CA8',
                       }}
                       title={phase.label}
                     >
-                      {phase.id}
+                      {isCurrent && (
+                        <motion.span
+                          layoutId="cassette-phase-pill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                          className="twinpy-lens-indicator absolute inset-0 -z-10"
+                        />
+                      )}
+                      <span>{phase.id}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <span
-                className="w-10 text-right text-xs font-bold tabular-nums"
-                style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}
-              >
+              <span className="w-10 text-right text-xs font-bold tabular-nums text-[#F2E4EE]">
                 {scrollPercent}%
               </span>
             </div>

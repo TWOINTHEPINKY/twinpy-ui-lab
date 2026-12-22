@@ -1,4 +1,4 @@
-export type SandboxTab = 'palette' | 'cassette';
+export type SandboxTab = 'atmosphere' | 'optics' | 'cards' | 'cassette';
 export type ThemeMode = 'dark' | 'light';
 export type FontMode = 'jura-only' | 'jura-manrope';
 export type DemoLocale = 'ru' | 'en';

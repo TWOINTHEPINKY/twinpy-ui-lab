@@ -23,7 +23,12 @@
   --glow: 0 0 24px rgba(232, 107, 168, var(--glow-alpha));
   --surface-shadow: 0 14px 36px rgba(28, 21, 40, 0.14), var(--glow);
 
-  /* Typography */
+  /* Theme 2A: Atmosphere & Optics live tuning tokens */
+  --grain-percent: 11;
+  --halo-intensity: 0.55;
+  --lens-depth: 0.75;
+
+  /* Typography — unified Jura everywhere */
   --font-display: 'Jura', system-ui, -apple-system, sans-serif;
   --font-body: 'Jura', system-ui, -apple-system, sans-serif;
 }
@@ -39,7 +44,7 @@
 html {
   background-color: var(--bg-main);
   color: var(--text-on-canvas);
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   scroll-behavior: smooth;
   transition: background-color 300ms ease, color 300ms ease;
 }
@@ -48,10 +53,244 @@ body {
   min-height: 100vh;
   background-color: var(--bg-main);
   color: var(--text-on-canvas);
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 300ms ease, color 300ms ease;
+}
+
+/* ==================== 35MM FILM GRAIN OVERLAY (220x220, baseFrequency 0.65, contrast boosted) ==================== */
+.twinpy-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.25' intercept='-0.60'/%3E%3CfeFuncG type='linear' slope='1.95' intercept='-0.58'/%3E%3CfeFuncB type='linear' slope='2.15' intercept='-0.56'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  mix-blend-mode: multiply;
+}
+
+.dark .twinpy-film-grain {
+  mix-blend-mode: screen;
+}
+
+/* ==================== MATTE PLASTIC SURFACE (NO HARD BORDERS, NO NOTCHES) ==================== */
+.twinpy-matte-plastic {
+  position: relative;
+  background-color: #1C1528;
+  background-image: linear-gradient(
+    135deg,
+    rgba(242, 228, 238, 0.042) 0%,
+    rgba(242, 228, 238, 0.008) 42%,
+    rgba(18, 14, 26, 0.16) 76%,
+    rgba(232, 107, 168, 0.03) 100%
+  );
+  border: none;
+  box-shadow:
+    inset 0 1px 0 rgba(242, 228, 238, 0.09),
+    inset 0 -1px 0 rgba(18, 14, 26, 0.35),
+    0 24px 56px rgba(8, 5, 14, 0.44),
+    0 0 40px rgba(232, 107, 168, calc(0.28 * var(--halo-intensity)));
+  transition: box-shadow 300ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html:not(.dark) .twinpy-matte-plastic {
+  box-shadow:
+    inset 0 1px 0 rgba(242, 228, 238, 0.09),
+    inset 0 -1px 0 rgba(18, 14, 26, 0.35),
+    0 22px 48px rgba(28, 21, 40, 0.18),
+    0 0 36px rgba(232, 107, 168, calc(0.30 * var(--halo-intensity)));
+}
+
+/* ==================== CINEMA LENS x VHS OPTICAL BUTTONS ==================== */
+.twinpy-lens-btn {
+  --mx: 50%;
+  --my: 25%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: none;
+  outline: none;
+  font-family: 'Jura', system-ui, -apple-system, sans-serif;
+  color: #F2E4EE;
+  background: linear-gradient(
+    165deg,
+    rgba(54, 40, 80, 0.72) 0%,
+    rgba(28, 21, 40, 0.78) 54%,
+    rgba(20, 14, 30, 0.88) 100%
+  );
+  backdrop-filter: blur(16px) saturate(1.22);
+  -webkit-backdrop-filter: blur(16px) saturate(1.22);
+  /* Pure internal optical refraction — zero dark outer border */
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(242, 228, 238, calc(0.16 + 0.20 * var(--lens-depth))),
+    inset 0 -2.5px 8px rgba(232, 107, 168, calc(0.12 + 0.22 * var(--lens-depth))),
+    inset 3px 0 7px rgba(185, 220, 255, calc(0.08 + 0.14 * var(--lens-depth))),
+    inset -3px 0 8px rgba(232, 107, 168, calc(0.12 + 0.20 * var(--lens-depth))),
+    0 12px 28px rgba(8, 5, 14, 0.44),
+    0 0 24px rgba(232, 107, 168, calc(0.24 * var(--halo-intensity)));
+  cursor: pointer;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+/* Curved top meniscus lens sheen */
+.twinpy-lens-btn::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 7%;
+  width: 86%;
+  height: 48%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(242, 228, 238, calc(0.14 + 0.18 * var(--lens-depth))) 0%,
+    rgba(242, 228, 238, 0.04) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+/* Cursor-tracking specular refraction highlight */
+.twinpy-lens-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    110px circle at var(--mx) var(--my),
+    rgba(242, 228, 238, 0.28) 0%,
+    rgba(232, 107, 168, 0.14) 38%,
+    rgba(185, 220, 255, 0.07) 62%,
+    transparent 80%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.twinpy-lens-btn:hover::after {
+  opacity: 1;
+}
+
+.twinpy-lens-btn:hover {
+  box-shadow:
+    inset 0 2px 2px rgba(242, 228, 238, calc(0.24 + 0.20 * var(--lens-depth))),
+    inset 0 -3px 10px rgba(232, 107, 168, calc(0.18 + 0.24 * var(--lens-depth))),
+    inset 3.5px 0 9px rgba(185, 220, 255, calc(0.12 + 0.16 * var(--lens-depth))),
+    inset -3.5px 0 10px rgba(232, 107, 168, calc(0.20 + 0.20 * var(--lens-depth))),
+    0 16px 34px rgba(8, 5, 14, 0.52),
+    0 0 32px rgba(232, 107, 168, calc(0.42 * var(--halo-intensity)));
+}
+
+.twinpy-lens-btn:active {
+  box-shadow:
+    inset 0 0 22px rgba(232, 107, 168, 0.48),
+    inset 0 1.5px 1.5px rgba(242, 228, 238, 0.30),
+    inset 2.5px 0 7px rgba(185, 220, 255, 0.20),
+    inset -2.5px 0 8px rgba(232, 107, 168, 0.34),
+    0 6px 16px rgba(8, 5, 14, 0.45),
+    0 0 34px rgba(232, 107, 168, calc(0.60 * var(--halo-intensity)));
+}
+
+.twinpy-lens-btn:focus-visible {
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(242, 228, 238, 0.30),
+    inset 0 0 14px rgba(232, 107, 168, 0.35),
+    0 0 0 2px rgba(232, 107, 168, 0.72),
+    0 0 28px rgba(232, 107, 168, 0.48);
+}
+
+/* Light theme: buttons sitting directly on #F6F4F9 light canvas */
+html:not(.dark) .twinpy-lens-on-canvas {
+  background: rgba(28, 21, 40, 0.82);
+  color: #F2E4EE;
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(242, 228, 238, calc(0.16 + 0.18 * var(--lens-depth))),
+    inset 0 -2px 8px rgba(232, 107, 168, calc(0.14 + 0.18 * var(--lens-depth))),
+    inset 3px 0 7px rgba(185, 220, 255, calc(0.10 + 0.12 * var(--lens-depth))),
+    inset -3px 0 8px rgba(232, 107, 168, calc(0.16 + 0.18 * var(--lens-depth))),
+    0 12px 28px rgba(28, 21, 40, 0.18),
+    0 0 24px rgba(232, 107, 168, calc(0.28 * var(--halo-intensity)));
+}
+
+/* Primary PLAY optical emphasis */
+.twinpy-lens-primary {
+  background: linear-gradient(
+    160deg,
+    rgba(232, 107, 168, 0.34) 0%,
+    rgba(48, 30, 66, 0.82) 50%,
+    rgba(28, 21, 40, 0.90) 100%
+  );
+}
+
+html:not(.dark) .twinpy-lens-on-canvas.twinpy-lens-primary {
+  background: linear-gradient(
+    160deg,
+    rgba(232, 107, 168, 0.36) 0%,
+    rgba(28, 21, 40, 0.84) 55%,
+    rgba(28, 21, 40, 0.90) 100%
+  );
+}
+
+/* Active state for circular lens or toggle button */
+.twinpy-lens-active {
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(242, 228, 238, 0.34),
+    inset 0 -2.5px 11px rgba(232, 107, 168, 0.42),
+    inset 3px 0 7px rgba(185, 220, 255, 0.20),
+    inset -3px 0 9px rgba(232, 107, 168, 0.38),
+    0 12px 28px rgba(8, 5, 14, 0.45),
+    0 0 32px rgba(232, 107, 168, calc(0.52 * var(--halo-intensity)));
+}
+
+/* Grouped Glass Dock / Switcher */
+.twinpy-lens-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(28, 21, 40, 0.72);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow:
+    inset 0 1.5px 1px rgba(242, 228, 238, calc(0.10 + 0.12 * var(--lens-depth))),
+    inset 0 -2px 7px rgba(232, 107, 168, calc(0.08 + 0.12 * var(--lens-depth))),
+    inset 2px 0 5px rgba(185, 220, 255, 0.12),
+    inset -2px 0 6px rgba(232, 107, 168, 0.16),
+    0 12px 30px rgba(8, 5, 14, 0.36);
+}
+
+html:not(.dark) .twinpy-lens-group-on-canvas {
+  background: rgba(28, 21, 40, 0.82);
+  box-shadow:
+    inset 0 1.5px 1px rgba(242, 228, 238, 0.16),
+    inset 0 -2px 6px rgba(232, 107, 168, 0.16),
+    inset 2px 0 5px rgba(185, 220, 255, 0.14),
+    inset -2px 0 6px rgba(232, 107, 168, 0.20),
+    0 12px 28px rgba(28, 21, 40, 0.18);
+}
+
+.twinpy-lens-indicator {
+  border-radius: 9999px;
+  background: linear-gradient(
+    165deg,
+    rgba(232, 107, 168, 0.42) 0%,
+    rgba(232, 107, 168, 0.22) 58%,
+    rgba(232, 107, 168, 0.32) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 1px rgba(242, 228, 238, calc(0.24 + 0.18 * var(--lens-depth))),
+    inset 0 -2px 8px rgba(232, 107, 168, 0.38),
+    inset 2px 0 5px rgba(185, 220, 255, 0.16),
+    inset -2px 0 6px rgba(232, 107, 168, 0.28),
+    0 0 22px rgba(232, 107, 168, calc(0.45 * var(--halo-intensity)));
 }
 
 /* Custom scrollbar matching TWINPY palette */

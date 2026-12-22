@@ -1,18 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { TopControlBar } from './components/TopControlBar';
-import { PaletteSection } from './components/PaletteSection';
-import { FilmShowcaseSection } from './components/FilmShowcaseSection';
-import { ScoringCalculatorSection } from './components/ScoringCalculatorSection';
+import { AtmosphereOverlay } from './components/AtmosphereOverlay';
+import { AtmosphereTab } from './components/AtmosphereTab';
+import { OpticsTab } from './components/OpticsTab';
+import { CardsUiTab } from './components/CardsUiTab';
 import { CassettePage } from './components/CassettePage';
-import type { DemoLocale, FontMode, SandboxTab, ThemeMode } from './data/sandboxData';
+import type { DemoLocale, SandboxTab, ThemeMode } from './data/sandboxData';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<SandboxTab>('palette');
+  const [activeTab, setActiveTab] = useState<SandboxTab>('atmosphere');
   const [theme, setTheme] = useState<ThemeMode>('dark');
-  const [fontMode, setFontMode] = useState<FontMode>('jura-only');
-  const [glowPercent, setGlowPercent] = useState<number>(60);
   const [demoLocale, setDemoLocale] = useState<DemoLocale>('ru');
+
+  // Unified Phase 2A site-wide filter & optical lens parameters
+  const [grainPercent, setGrainPercent] = useState<number>(11);
+  const [haloPercent, setHaloPercent] = useState<number>(55);
+  const [lensDepthPercent, setLensDepthPercent] = useState<number>(75);
+
   const [copiedState, setCopiedState] = useState<{
     tokenId: string;
     value: string;
@@ -22,6 +27,11 @@ export default function App() {
   const handleTabChange = useCallback((nextTab: SandboxTab) => {
     setActiveTab(nextTab);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const handleResetAtmosphere = useCallback(() => {
+    setGrainPercent(11);
+    setHaloPercent(55);
   }, []);
 
   // Sync theme class on <html>
@@ -34,22 +44,15 @@ export default function App() {
     }
   }, [theme]);
 
-  // Sync dynamic glow intensity CSS variable
+  // Sync Phase 2A live atmosphere, halo & optical CSS variables across all 4 tabs
   useEffect(() => {
-    document.documentElement.style.setProperty(
-      '--glow-intensity',
-      (glowPercent / 100).toFixed(2)
-    );
-  }, [glowPercent]);
-
-  // Sync font mode CSS variable
-  useEffect(() => {
-    const bodyFont =
-      fontMode === 'jura-only'
-        ? "'Jura', system-ui, -apple-system, sans-serif"
-        : "'Manrope', system-ui, -apple-system, sans-serif";
-    document.documentElement.style.setProperty('--font-body', bodyFont);
-  }, [fontMode]);
+    const root = document.documentElement;
+    const haloRatio = (haloPercent / 100).toFixed(2);
+    root.style.setProperty('--grain-percent', String(grainPercent));
+    root.style.setProperty('--halo-intensity', haloRatio);
+    root.style.setProperty('--glow-intensity', haloRatio);
+    root.style.setProperty('--lens-depth', (lensDepthPercent / 100).toFixed(2));
+  }, [grainPercent, haloPercent, lensDepthPercent]);
 
   useEffect(() => {
     return () => {
@@ -87,101 +90,84 @@ export default function App() {
   }, []);
 
   return (
-    <div id="top" className="min-h-screen transition-colors duration-300">
+    <div id="top" className="relative min-h-screen transition-colors duration-300">
+      {/* Unified fullscreen rose-plum radial glow & 35mm SVG grain across ALL 4 tabs */}
+      <AtmosphereOverlay
+        theme={theme}
+        grainPercent={grainPercent}
+        haloPercent={haloPercent}
+      />
+
       <TopControlBar
         activeTab={activeTab}
         onTabChange={handleTabChange}
         theme={theme}
         onThemeChange={setTheme}
-        fontMode={fontMode}
-        onFontModeChange={setFontMode}
-        glowPercent={glowPercent}
-        onGlowPercentChange={setGlowPercent}
+        haloPercent={haloPercent}
         demoLocale={demoLocale}
         onDemoLocaleChange={setDemoLocale}
       />
 
-      {activeTab === 'palette' ? (
-        <>
-          <main className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
-            {/* Editorial Sandbox Intro */}
-            <section className="mb-16 max-w-2xl space-y-4 sm:mb-20">
-              <p
-                className="text-sm font-medium tracking-[0.14em]"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  color: 'var(--text-muted-on-canvas)',
-                }}
-              >
-                UI-песочница · genuine and dear
-              </p>
-              <h1
-                className="text-3xl font-bold tracking-tight sm:text-5xl"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  color: 'var(--text-on-canvas)',
-                  textWrap: 'balance',
-                }}
-              >
-                Визуальная система киносервиса TWINPY
-              </h1>
-              <p
-                className="text-base leading-relaxed sm:text-lg"
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  color: 'var(--text-muted-on-canvas)',
-                }}
-              >
-                Киберпанк-артхаус без вырвиглазной кислотности: мягкий сливовый полумрак, тёплый розовый неон, геометрическая точность Jura и взвешенная система личных оценок.
-              </p>
-            </section>
+      <main className="relative z-10">
+        {activeTab === 'atmosphere' && (
+          <AtmosphereTab
+            theme={theme}
+            onThemeChange={setTheme}
+            grainPercent={grainPercent}
+            onGrainPercentChange={setGrainPercent}
+            haloPercent={haloPercent}
+            onHaloPercentChange={setHaloPercent}
+            onResetAtmosphere={handleResetAtmosphere}
+            copiedToken={copiedState?.tokenId ?? null}
+            onCopyValue={handleCopyValue}
+          />
+        )}
 
-            <div className="space-y-20 sm:space-y-24">
-              <PaletteSection
-                theme={theme}
-                glowPercent={glowPercent}
-                copiedToken={copiedState?.tokenId ?? null}
-                onCopyValue={handleCopyValue}
-              />
+        {activeTab === 'optics' && (
+          <OpticsTab
+            theme={theme}
+            demoLocale={demoLocale}
+            haloPercent={haloPercent}
+            lensDepthPercent={lensDepthPercent}
+            onLensDepthPercentChange={setLensDepthPercent}
+            onOpenCassetteTab={() => handleTabChange('cassette')}
+          />
+        )}
 
-              <FilmShowcaseSection
-                demoLocale={demoLocale}
-                fontMode={fontMode}
-                glowPercent={glowPercent}
-              />
+        {activeTab === 'cards' && (
+          <CardsUiTab
+            theme={theme}
+            demoLocale={demoLocale}
+            haloPercent={haloPercent}
+            onOpenCassetteTab={() => handleTabChange('cassette')}
+          />
+        )}
 
-              <ScoringCalculatorSection
-                demoLocale={demoLocale}
-                glowPercent={glowPercent}
-              />
-            </div>
-          </main>
-
-          <footer
-            className="mt-16 border-t py-8 transition-colors duration-300"
-            style={{ borderColor: 'var(--border-on-canvas)' }}
-          >
-            <div
-              className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-3 px-4 text-xs sm:flex-row sm:items-center sm:px-6"
-              style={{
-                fontFamily: 'var(--font-display)',
-                color: 'var(--text-muted-on-canvas)',
-              }}
-            >
-              <span>tWinpy · genuine and dear</span>
-              <span>Интерактивный стенд дизайн-токенов, типографики и шкалы оценки</span>
-            </div>
-          </footer>
-        </>
-      ) : (
-        <main>
+        {activeTab === 'cassette' && (
           <CassettePage
             theme={theme}
-            fontMode={fontMode}
-            glowPercent={glowPercent}
+            haloPercent={haloPercent}
             demoLocale={demoLocale}
           />
-        </main>
+        )}
+      </main>
+
+      {activeTab !== 'cassette' && (
+        <footer
+          className="relative z-10 mt-10 border-t py-8 transition-colors duration-300"
+          style={{ borderColor: 'var(--border-on-canvas)' }}
+        >
+          <div
+            className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-3 px-4 text-xs sm:flex-row sm:items-center sm:px-6"
+            style={{
+              fontFamily: 'var(--font-display)',
+              color: 'var(--text-muted-on-canvas)',
+            }}
+          >
+            <span>tWinpy · genuine and dear</span>
+            <span>Единая дизайн-система: 35-мм плёнка, оптика кинообъектива и Jura</span>
+          </div>
+        </footer>
       )}
 
       {/* Copy Toast Notification */}
@@ -195,19 +181,17 @@ export default function App() {
       >
         {copiedState && (
           <div
-            className="flex items-center gap-2.5 rounded-xl border px-4 py-2.5 text-xs font-medium shadow-xl"
+            className="twinpy-matte-plastic flex items-center gap-2.5 rounded-full px-5 py-2.5 text-xs font-medium text-[#F2E4EE]"
             style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--accent)',
-              color: 'var(--text-primary)',
-              boxShadow: 'var(--surface-shadow)',
+              boxShadow:
+                'inset 0 1px 0 rgba(242, 228, 238, 0.14), 0 16px 36px rgba(8, 5, 14, 0.55), 0 0 28px rgba(232, 107, 168, 0.35)',
               fontFamily: 'var(--font-display)',
             }}
           >
-            <Check className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+            <Check className="h-4 w-4 shrink-0 text-[#E86BA8]" />
             <span>
-              Скопировано в буфер:{' '}
-              <strong className="font-semibold" style={{ color: 'var(--accent)' }}>
+              Скопировано:{' '}
+              <strong className="font-semibold text-[#E86BA8]">
                 {copiedState.value}
               </strong>
             </span>
