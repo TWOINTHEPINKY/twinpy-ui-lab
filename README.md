@@ -32,12 +32,11 @@ A balance between melancholic 35mm night-cinema grain, soft optical glass, and c
 
 ## Sandbox Modules & Progress
 
-- [x] **Atmosphere & Velvet Themes** — Dark twilight & warm beige-lilac velvet light theme, live 35mm grain & neon halo sliders, copyable CSS tokens.
-- [x] **Optical Lens × VHS UI** — Borderless cinema-lens glass buttons with cursor light refraction, classic VHS symbols (`PLAY`, `REC`, `REW`, `EJECT`), and spring-physics segmented controls.
-- [x] **Liquid Mercury `tWinpy` Identity** — Fluid rose-silver mercury wordmark & monogram mark.
-- [x] **Scroll-Driven 3D Cassette** — Physically layered 3D VHS case unboxing with spinning reels and 0.05-step rating engine preview.
-- [ ] **Phase 2A Sync & Built-in Feedback Widget** — Syncing the new homepage cards, updated cassette UI, and direct user feedback inside the sandbox.
-
+- [x] **Beta Lab & Community Hub (`Бета`)** — Interactive hypnotic liquid-mercury / optics playground, direct community links (Telegram devlog, `bugs & suggestions` chat, YouTube), and a built-in tactile feedback composer for ideas & bugs.
+- [x] **Atmosphere, Velvet Themes & Optical VHS UI (`Темы`)** — Dark twilight (`#120E1A`) & warm beige-lilac velvet light theme (`#ECE3E6`), animated VHS film-strip background with frame flashes, live 35mm grain & neon halo sliders, copyable CSS tokens, borderless optical `LensButton` / `LensSegmentedControl` & VHS icons.
+- [x] **Homepage & Neon Search Wave (`Главная`)** — Glass-outline `Oi` + `Fraunces` hero, iPhone-style neon search wave wash, and 3D hypnotic cards (*Quiet tWinpy* & *Pinky Pact*).
+- [x] **Vertical VHS 3D Cassette & `0.05` Cassette Sliders (`3Д кассета`)** — Physically layered 3D VHS unboxing with spinning reels in D-windows, paper ruled label, glass mini-cassette sliders with rotating hubs, and `?` criteria tooltips.
+- [x] **Cinema Pulse Profile UI (`Профиль`)** — Frameless glass diary cards with animated sorting and interactive *Cinema Pulse* spline & score-spectrum chart.
 ---
 
 ## Tech Stack (Sandbox)
