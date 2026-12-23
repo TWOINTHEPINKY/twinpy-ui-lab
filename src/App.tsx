@@ -2,21 +2,21 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { TopControlBar } from './components/TopControlBar';
 import { AtmosphereOverlay } from './components/AtmosphereOverlay';
-import { AtmosphereTab } from './components/AtmosphereTab';
-import { OpticsTab } from './components/OpticsTab';
-import { CardsUiTab } from './components/CardsUiTab';
-import { CassettePage } from './components/CassettePage';
-import type { DemoLocale, SandboxTab, ThemeMode } from './data/sandboxData';
+import { BetaTab } from './components/BetaTab';
+import { ThemesTab } from './components/ThemesTab';
+import { HomeTab } from './components/HomeTab';
+import { CassetteScoringTab } from './components/CassetteScoringTab';
+import { ProfilePulseTab } from './components/ProfilePulseTab';
+import type { SandboxTab, ThemeMode } from './data/sandboxData';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<SandboxTab>('atmosphere');
+  const [activeTab, setActiveTab] = useState<SandboxTab>('beta');
   const [theme, setTheme] = useState<ThemeMode>('dark');
-  const [demoLocale, setDemoLocale] = useState<DemoLocale>('ru');
 
-  // Unified Phase 2A site-wide filter & optical lens parameters
+  // Unified Phase 2A site-wide live atmosphere & VHS sliders
   const [grainPercent, setGrainPercent] = useState<number>(11);
-  const [haloPercent, setHaloPercent] = useState<number>(55);
-  const [lensDepthPercent, setLensDepthPercent] = useState<number>(75);
+  const [vhsFilmPercent, setVhsFilmPercent] = useState<number>(65);
+  const [haloPercent, setHaloPercent] = useState<number>(60);
 
   const [copiedState, setCopiedState] = useState<{
     tokenId: string;
@@ -31,7 +31,8 @@ export default function App() {
 
   const handleResetAtmosphere = useCallback(() => {
     setGrainPercent(11);
-    setHaloPercent(55);
+    setVhsFilmPercent(65);
+    setHaloPercent(60);
   }, []);
 
   // Sync theme class on <html>
@@ -44,15 +45,15 @@ export default function App() {
     }
   }, [theme]);
 
-  // Sync Phase 2A live atmosphere, halo & optical CSS variables across all 4 tabs
+  // Sync Phase 2A live atmosphere & optical CSS variables across all 5 tabs
   useEffect(() => {
     const root = document.documentElement;
     const haloRatio = (haloPercent / 100).toFixed(2);
     root.style.setProperty('--grain-percent', String(grainPercent));
+    root.style.setProperty('--vhs-film-opacity', (vhsFilmPercent / 100).toFixed(2));
     root.style.setProperty('--halo-intensity', haloRatio);
     root.style.setProperty('--glow-intensity', haloRatio);
-    root.style.setProperty('--lens-depth', (lensDepthPercent / 100).toFixed(2));
-  }, [grainPercent, haloPercent, lensDepthPercent]);
+  }, [grainPercent, vhsFilmPercent, haloPercent]);
 
   useEffect(() => {
     return () => {
@@ -77,7 +78,7 @@ export default function App() {
         document.body.removeChild(textarea);
       }
     } catch {
-      // Clipboard fallback ignored if blocked by sandbox policy; still show visual copy state
+      // Clipboard fallback ignored if blocked by sandbox policy
     }
 
     setCopiedState({ tokenId, value });
@@ -91,10 +92,11 @@ export default function App() {
 
   return (
     <div id="top" className="relative min-h-screen transition-colors duration-300">
-      {/* Unified fullscreen rose-plum radial glow & 35mm SVG grain across ALL 4 tabs */}
+      {/* Unified fullscreen living VHS strips, radial rose halo & 35mm SVG grain */}
       <AtmosphereOverlay
         theme={theme}
         grainPercent={grainPercent}
+        vhsFilmPercent={vhsFilmPercent}
         haloPercent={haloPercent}
       />
 
@@ -104,17 +106,21 @@ export default function App() {
         theme={theme}
         onThemeChange={setTheme}
         haloPercent={haloPercent}
-        demoLocale={demoLocale}
-        onDemoLocaleChange={setDemoLocale}
       />
 
       <main className="relative z-10">
-        {activeTab === 'atmosphere' && (
-          <AtmosphereTab
+        {activeTab === 'beta' && (
+          <BetaTab theme={theme} haloPercent={haloPercent} />
+        )}
+
+        {activeTab === 'themes' && (
+          <ThemesTab
             theme={theme}
             onThemeChange={setTheme}
             grainPercent={grainPercent}
             onGrainPercentChange={setGrainPercent}
+            vhsFilmPercent={vhsFilmPercent}
+            onVhsFilmPercentChange={setVhsFilmPercent}
             haloPercent={haloPercent}
             onHaloPercentChange={setHaloPercent}
             onResetAtmosphere={handleResetAtmosphere}
@@ -123,52 +129,38 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'optics' && (
-          <OpticsTab
+        {activeTab === 'home' && (
+          <HomeTab
             theme={theme}
-            demoLocale={demoLocale}
-            haloPercent={haloPercent}
-            lensDepthPercent={lensDepthPercent}
-            onLensDepthPercentChange={setLensDepthPercent}
-            onOpenCassetteTab={() => handleTabChange('cassette')}
-          />
-        )}
-
-        {activeTab === 'cards' && (
-          <CardsUiTab
-            theme={theme}
-            demoLocale={demoLocale}
             haloPercent={haloPercent}
             onOpenCassetteTab={() => handleTabChange('cassette')}
           />
         )}
 
         {activeTab === 'cassette' && (
-          <CassettePage
-            theme={theme}
-            haloPercent={haloPercent}
-            demoLocale={demoLocale}
-          />
+          <CassetteScoringTab theme={theme} haloPercent={haloPercent} />
+        )}
+
+        {activeTab === 'profile' && (
+          <ProfilePulseTab theme={theme} haloPercent={haloPercent} />
         )}
       </main>
 
-      {activeTab !== 'cassette' && (
-        <footer
-          className="relative z-10 mt-10 border-t py-8 transition-colors duration-300"
-          style={{ borderColor: 'var(--border-on-canvas)' }}
+      <footer
+        className="relative z-10 mt-10 border-t py-8 transition-colors duration-300"
+        style={{ borderColor: 'var(--border-on-canvas)' }}
+      >
+        <div
+          className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-3 px-4 text-xs sm:flex-row sm:items-center sm:px-6"
+          style={{
+            fontFamily: 'var(--font-display)',
+            color: 'var(--text-muted-on-canvas)',
+          }}
         >
-          <div
-            className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-3 px-4 text-xs sm:flex-row sm:items-center sm:px-6"
-            style={{
-              fontFamily: 'var(--font-display)',
-              color: 'var(--text-muted-on-canvas)',
-            }}
-          >
-            <span>tWinpy · genuine and dear</span>
-            <span>Единая дизайн-система: 35-мм плёнка, оптика кинообъектива и Jura</span>
-          </div>
-        </footer>
-      )}
+          <span>tWinpy · genuine and dear</span>
+          <span>UI-песочница · дизайн-система Фазы 2A (моковые данные)</span>
+        </div>
+      </footer>
 
       {/* Copy Toast Notification */}
       <div
@@ -192,9 +184,7 @@ export default function App() {
             <span className="max-w-[280px] truncate">
               Скопировано:{' '}
               <strong className="font-semibold text-[#E86BA8]">
-                {copiedState.value.startsWith('<svg')
-                  ? 'SVG-код логотипа tWinpy'
-                  : copiedState.value}
+                {copiedState.value}
               </strong>
             </span>
           </div>

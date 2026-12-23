@@ -1,7 +1,5 @@
-export type SandboxTab = 'atmosphere' | 'optics' | 'cards' | 'cassette';
+export type SandboxTab = 'beta' | 'themes' | 'home' | 'cassette' | 'profile';
 export type ThemeMode = 'dark' | 'light';
-export type FontMode = 'jura-only' | 'jura-manrope';
-export type DemoLocale = 'ru' | 'en';
 
 export interface ColorSwatchItem {
   id: string;
@@ -11,7 +9,6 @@ export interface ColorSwatchItem {
   value: string;
   copyValue: string;
   previewType: 'solid' | 'border' | 'glow';
-  textOnSwatch: 'light' | 'dark';
 }
 
 export function getThemeSwatches(theme: ThemeMode, glowPercent: number): ColorSwatchItem[] {
@@ -28,17 +25,15 @@ export function getThemeSwatches(theme: ThemeMode, glowPercent: number): ColorSw
         value: '#120E1A',
         copyValue: '#120E1A',
         previewType: 'solid',
-        textOnSwatch: 'light',
       },
       {
         id: 'bg-surface',
         token: '--bg-surface',
-        nameRu: 'Поверхность блоков',
-        roleRu: 'Карточки, панели и верхняя консоль',
+        nameRu: 'Матовый пластик',
+        roleRu: 'Шапка, карточки, кассета и панели управления',
         value: '#1C1528',
         copyValue: '#1C1528',
         previewType: 'solid',
-        textOnSwatch: 'light',
       },
       {
         id: 'text-primary',
@@ -48,7 +43,6 @@ export function getThemeSwatches(theme: ThemeMode, glowPercent: number): ColorSw
         value: '#F2E4EE',
         copyValue: '#F2E4EE',
         previewType: 'solid',
-        textOnSwatch: 'dark',
       },
       {
         id: 'text-muted',
@@ -58,37 +52,33 @@ export function getThemeSwatches(theme: ThemeMode, glowPercent: number): ColorSw
         value: '#A58CA8',
         copyValue: '#A58CA8',
         previewType: 'solid',
-        textOnSwatch: 'dark',
       },
       {
         id: 'accent',
         token: '--accent',
-        nameRu: 'Неоновый акцент',
-        roleRu: 'Тёплый мягкий розовый для ключевых смысловых точек',
+        nameRu: 'Единый мягкий неон',
+        roleRu: 'Тёплый розовый акцент для ключевых точек и свечения',
         value: '#E86BA8',
         copyValue: '#E86BA8',
         previewType: 'solid',
-        textOnSwatch: 'dark',
       },
       {
-        id: 'border',
-        token: '--border',
-        nameRu: 'Тонкие границы',
-        roleRu: 'Деликатное обрамление поверхностей',
-        value: 'rgba(232, 107, 168, 0.14)',
-        copyValue: 'rgba(232, 107, 168, 0.14)',
+        id: 'rim-light',
+        token: '--rim-highlight',
+        nameRu: 'Верхний световой блик',
+        roleRu: 'Стеклянная кромка вместо плоских серых рамок',
+        value: 'rgba(242, 228, 238, 0.12)',
+        copyValue: 'inset 0 1px 0 rgba(242, 228, 238, 0.12)',
         previewType: 'border',
-        textOnSwatch: 'light',
       },
       {
         id: 'glow',
         token: '--glow',
-        nameRu: 'Мягкое свечение',
-        roleRu: `Динамический ореол при ${glowPercent}% интенсивности`,
+        nameRu: 'Розовый ореол',
+        roleRu: `Мягкое свечение при ${glowPercent}% интенсивности`,
         value: glowCss,
         copyValue: glowCss,
         previewType: 'glow',
-        textOnSwatch: 'light',
       },
     ];
   }
@@ -97,330 +87,272 @@ export function getThemeSwatches(theme: ThemeMode, glowPercent: number): ColorSw
     {
       id: 'bg-main-light',
       token: '--bg-main',
-      nameRu: 'Светлый велюр',
-      roleRu: 'Мягкий светло-бежево-фиолетовый велюр с кремово-лиловым градиентом',
+      nameRu: 'Велюровый фон',
+      roleRu: 'Светло-бежево-фиолетовый велюр с кремово-лиловым градиентом',
       value: '#ECE3E6',
       copyValue: '#ECE3E6',
       previewType: 'solid',
-      textOnSwatch: 'dark',
     },
     {
       id: 'text-on-light',
       token: '--text-on-light',
-      nameRu: 'Текст на светлом фоне',
-      roleRu: 'Глубокий тёмно-фиолетовый напрямую на белом',
-      value: '#1C1528',
-      copyValue: '#1C1528',
+      nameRu: 'Текст на велюре',
+      roleRu: 'Глубокий сливово-фиолетовый напрямую на светлом фоне',
+      value: '#261A30',
+      copyValue: '#261A30',
       previewType: 'solid',
-      textOnSwatch: 'light',
     },
     {
       id: 'bg-surface-light',
       token: '--bg-surface',
-      nameRu: 'Тёмные блоки на светлом',
-      roleRu: 'Поверхность карточек сохраняет глубину #1C1528',
+      nameRu: 'Тёмные блоки',
+      roleRu: 'Все карточки, шапка и кассета сохраняют #1C1528',
       value: '#1C1528',
       copyValue: '#1C1528',
       previewType: 'solid',
-      textOnSwatch: 'light',
     },
     {
       id: 'text-primary-light',
       token: '--text-primary',
       nameRu: 'Текст внутри блоков',
-      roleRu: 'Неизменный пудрово-розовый белый внутри карточек',
+      roleRu: 'Пудрово-розовый белый внутри всех тёмных поверхностей',
       value: '#F2E4EE',
       copyValue: '#F2E4EE',
       previewType: 'solid',
-      textOnSwatch: 'dark',
     },
     {
       id: 'text-muted-light',
       token: '--text-muted',
-      nameRu: 'Приглушённый внутри блоков',
-      roleRu: 'Неизменный дымчато-лиловый для второстепенных строк',
+      nameRu: 'Подписи внутри блоков',
+      roleRu: 'Дымчато-лиловый для метаданных и подписей осей',
       value: '#A58CA8',
       copyValue: '#A58CA8',
       previewType: 'solid',
-      textOnSwatch: 'dark',
     },
     {
       id: 'accent-light',
       token: '--accent',
-      nameRu: 'Акцент без искажений',
-      roleRu: 'Тёплый розовый #E86BA8 сохраняется в обеих темах',
+      nameRu: 'Единый неон',
+      roleRu: 'Неизменный мягкий розовый #E86BA8 в обеих темах',
       value: '#E86BA8',
       copyValue: '#E86BA8',
       previewType: 'solid',
-      textOnSwatch: 'dark',
     },
     {
       id: 'glow-light',
       token: '--glow',
       nameRu: 'Розовый ореол блоков',
-      roleRu: `Мягкое свечение вокруг карточек (${glowPercent}%)`,
+      roleRu: `Мягкое свечение вокруг матовых поверхностей (${glowPercent}%)`,
       value: glowCss,
       copyValue: glowCss,
       previewType: 'glow',
-      textOnSwatch: 'light',
     },
   ];
 }
 
-export interface FilmShowcaseContent {
+export interface MockSearchFilm {
+  id: string;
   title: string;
-  originalTitle: string;
   year: string;
   director: string;
-  cinematography: string;
   runtime: string;
-  country: string;
-  rating: string;
-  passportLabel: string;
-  passportTags: string[];
-  reviewTitle: string;
-  reviewBody: string;
-  imageAlt: string;
+  score: string;
+  note: string;
+  poster: string;
 }
 
-export const BLADE_RUNNER_CONTENT: Record<DemoLocale, FilmShowcaseContent> = {
-  ru: {
+export const HOME_SEARCH_MOCK_FILMS: MockSearchFilm[] = [
+  {
+    id: 'tp-fwwm',
+    title: 'Твин Пикс: Сквозь огонь',
+    year: '1992',
+    director: 'Дэвид Линч',
+    runtime: '135 мин',
+    score: '4.85',
+    note: 'Тревожный бархат ночных сосен, неоновые бары и музыка, от которой замирает воздух.',
+    poster: '/src/assets/images/cinema_rainy_silhouette_1797167871032.jpg',
+  },
+  {
+    id: 'br-2049',
     title: 'Бегущий по лезвию 2049',
-    originalTitle: 'Blade Runner 2049',
     year: '2017',
     director: 'Дени Вильнёв',
-    cinematography: 'Роджер Дикинс',
     runtime: '164 мин',
-    country: 'США, Великобритания, Канада',
-    rating: '4.78',
-    passportLabel: 'Паспорт «Отдушины»',
-    passportTags: ['для дождливой ночи', 'чтобы помолчать'],
-    reviewTitle: 'Редакционная заметка',
-    reviewBody:
-      'Медленная, дышащая туманом и влажным бетоном поэма о праве на собственную память. Здесь нет суеты обычной фантастики: каждый кадр строится как тихая комната, где розовый отсвет голограмм ложится на мокрый асфальт, а музыка Бенджамина Уоллфиша гудит где-то под рёбрами. Кино, которое хочется проживать в полумраке — не спеша, прислушиваясь к паузам между репликами.',
-    imageAlt: 'Кинокадр с одиноким силуэтом под дождём в мягком розовом неоне',
-  },
-  en: {
-    title: 'Blade Runner 2049',
-    originalTitle: 'Denis Villeneuve · 2017',
-    year: '2017',
-    director: 'Denis Villeneuve',
-    cinematography: 'Roger Deakins',
-    runtime: '164 min',
-    country: 'USA, UK, Canada',
-    rating: '4.78',
-    passportLabel: 'Solace Passport',
-    passportTags: ['for a rainy night', 'to sit in silence'],
-    reviewTitle: 'Editorial Note',
-    reviewBody:
-      'A unhurried poem breathing fog and rain-slicked concrete, asking what makes an inner memory genuinely ours. Rather than chasing spectacle, each frame opens like a quiet room where dusty rose hologram light settles over wet asphalt and the score hums gently beneath the ribs. A film meant for late hours—slowly savored in the stillness between spoken lines.',
-    imageAlt: 'Atmospheric sci-fi film still of a lone silhouette standing in soft pink neon rain',
-  },
-};
-
-export interface CriterionConfig {
-  id: string;
-  weight: number; // fraction summing to 1.0
-  defaultScore: number;
-  label: Record<DemoLocale, string>;
-  hint: Record<DemoLocale, string>;
-}
-
-export const INTERSTELLAR_CRITERIA: CriterionConfig[] = [
-  {
-    id: 'concept',
-    weight: 0.10,
-    defaultScore: 4.85,
-    label: { ru: 'Идея', en: 'Concept' },
-    hint: { ru: 'Глубина замысла и смелость', en: 'Depth of premise & ambition' },
+    score: '4.78',
+    note: 'Медленная поэма о памяти, дожде на стекле и тихом присутствии рядом.',
+    poster: '/src/assets/images/cinema_rainy_silhouette_1797167871032.jpg',
   },
   {
-    id: 'story',
-    weight: 0.18,
-    defaultScore: 4.55,
-    label: { ru: 'Сюжет', en: 'Story' },
-    hint: { ru: 'Драматургия и ритм', en: 'Narrative arc & pacing' },
-  },
-  {
-    id: 'acting',
-    weight: 0.15,
-    defaultScore: 4.70,
-    label: { ru: 'Актёры', en: 'Acting' },
-    hint: { ru: 'Точность и уязвимость', en: 'Presence & vulnerability' },
-  },
-  {
-    id: 'chemistry',
-    weight: 0.12,
-    defaultScore: 4.65,
-    label: { ru: 'Химия', en: 'Chemistry' },
-    hint: { ru: 'Связь героев в кадре', en: 'Emotional bond on screen' },
-  },
-  {
-    id: 'atmosphere',
-    weight: 0.14,
-    defaultScore: 4.95,
-    label: { ru: 'Атмосфера', en: 'Atmosphere' },
-    hint: { ru: 'Свет, масштаб и фактура', en: 'Light, scale & texture' },
-  },
-  {
-    id: 'soundtrack',
-    weight: 0.08,
-    defaultScore: 5.00,
-    label: { ru: 'Саундтрек', en: 'Soundtrack' },
-    hint: { ru: 'Орган и пульс космоса', en: 'Organ pulse & silence' },
-  },
-  {
-    id: 'emotion',
-    weight: 0.15,
-    defaultScore: 4.85,
-    label: { ru: 'Эмоции', en: 'Emotion' },
-    hint: { ru: 'Личный отклик после титров', en: 'Afterglow beyond credits' },
-  },
-  {
-    id: 'rewatch',
-    weight: 0.08,
-    defaultScore: 4.75,
-    label: { ru: 'Пересмотр', en: 'Rewatch' },
-    hint: { ru: 'Желание вернуться снова', en: 'Desire to return again' },
-  },
-];
-
-export const INTERSTELLAR_META: Record<
-  DemoLocale,
-  {
-    title: string;
-    subtitle: string;
-    year: string;
-    director: string;
-    runtime: string;
-    passportTags: string[];
-    imageAlt: string;
-  }
-> = {
-  ru: {
+    id: 'interstellar',
     title: 'Интерстеллар',
-    subtitle: 'Interstellar · Кристофер Нолан',
     year: '2014',
     director: 'Кристофер Нолан',
     runtime: '169 мин',
-    passportTags: ['под ночной горизонт', 'чтобы почувствовать масштаб'],
-    imageAlt: 'Космический горизонт со светящимся кольцом в мягких розово-лиловых тонах',
+    score: '4.72',
+    note: 'Органный пульс сквозь горизонт событий и письма сквозь десятки лет.',
+    poster: '/src/assets/images/cinema_cosmic_horizon_1797167876482.jpg',
   },
-  en: {
-    title: 'Interstellar',
-    subtitle: 'Christopher Nolan · 2014',
-    year: '2014',
-    director: 'Christopher Nolan',
-    runtime: '169 min',
-    passportTags: ['for a midnight horizon', 'to feel the scale of time'],
-    imageAlt: 'Luminous cosmic accretion ring in muted dusty rose and deep twilight plum',
-  },
-};
+];
 
-export const BLADE_RUNNER_CRITERIA: CriterionConfig[] = [
+export interface CriterionConfig {
+  id: string;
+  weight: number;
+  defaultScore: number;
+  label: string;
+  hint: string;
+}
+
+export const CASSETTE_CRITERIA: CriterionConfig[] = [
   {
     id: 'concept',
-    weight: 0.10,
-    defaultScore: 4.80,
-    label: { ru: 'Идея', en: 'Concept' },
-    hint: { ru: 'Философия памяти и души', en: 'Philosophy of memory & soul' },
+    weight: 0.1,
+    defaultScore: 4.8,
+    label: 'Идея',
+    hint: 'Насколько смело и цельно устроен замысел картины и её внутренний мир.',
   },
   {
     id: 'story',
     weight: 0.18,
     defaultScore: 4.65,
-    label: { ru: 'Сюжет', en: 'Story' },
-    hint: { ru: 'Неспешное детективное русло', en: 'Unhurried noir investigation' },
+    label: 'Сюжет',
+    hint: 'Ритм повествования, повороты драматургии и чувство пауз между сценами.',
   },
   {
     id: 'acting',
     weight: 0.15,
     defaultScore: 4.75,
-    label: { ru: 'Актёры', en: 'Acting' },
-    hint: { ru: 'Сдержанная хрупкость Кея', en: 'Quiet fragility in frame' },
+    label: 'Актёры',
+    hint: 'Живое присутствие в кадре, мимика и достоверность каждой интонации.',
   },
   {
     id: 'chemistry',
     weight: 0.12,
-    defaultScore: 4.70,
-    label: { ru: 'Химия', en: 'Chemistry' },
-    hint: { ru: 'Кей и Джой под дождём', en: 'K & Joi under neon rain' },
+    defaultScore: 4.7,
+    label: 'Химия',
+    hint: 'Напряжение и тепло в диалогах и молчаливых взглядах между героями.',
   },
   {
     id: 'atmosphere',
     weight: 0.14,
-    defaultScore: 5.00,
-    label: { ru: 'Атмосфера', en: 'Atmosphere' },
-    hint: { ru: 'Свет Дикинса и туман', en: 'Deakins light & monolith fog' },
+    defaultScore: 5.0,
+    label: 'Атмосфера',
+    hint: 'Свет, цвет, фактура пространства и ощущение ночного кинозала.',
   },
   {
     id: 'soundtrack',
     weight: 0.08,
-    defaultScore: 4.90,
-    label: { ru: 'Саундтрек', en: 'Soundtrack' },
-    hint: { ru: 'Низкий гул синтезаторов', en: 'Sub-bass synth resonance' },
+    defaultScore: 4.9,
+    label: 'Саундтрек',
+    hint: 'Как музыка и саунд-дизайн держат пульс истории после титров.',
   },
   {
     id: 'emotion',
     weight: 0.15,
-    defaultScore: 4.80,
-    label: { ru: 'Эмоции', en: 'Emotion' },
-    hint: { ru: 'Тихая светлая грусть', en: 'Luminous quiet melancholy' },
+    defaultScore: 4.8,
+    label: 'Эмоции',
+    hint: 'Личный внутренний отклик — то, ради чего фильм хочется беречь.',
   },
   {
     id: 'rewatch',
     weight: 0.08,
-    defaultScore: 4.70,
-    label: { ru: 'Пересмотр', en: 'Rewatch' },
-    hint: { ru: 'Как ночной ритуал', en: 'Like a late-night ritual' },
+    defaultScore: 4.7,
+    label: 'Пересмотр',
+    hint: 'Вероятность снова достать эту кассету поздним вечером.',
   },
 ];
 
-export const BLADE_RUNNER_DOSSIER: Record<
-  DemoLocale,
-  {
-    synopsisLabel: string;
-    synopsis: string;
-    castLabel: string;
-    cast: { name: string; role: string }[];
-    passportLabel: string;
-    passportTags: string[];
-    scoringLabel: string;
-  }
-> = {
-  ru: {
-    synopsisLabel: 'Синопсис',
-    synopsis:
-      'Офицер полиции Лос-Анджелеса Кей обнаруживает давно погребённую тайну, способную разрушить хрупкий порядок между людьми и репликантами. Чтобы понять, что в его воспоминаниях настоящее, он отправляется по следу исчезнувшего Рика Декарда через туманные руины старого мира.',
-    castLabel: 'В ролях',
-    cast: [
-      { name: 'Райан Гослинг', role: 'Офицер Кей' },
-      { name: 'Харрисон Форд', role: 'Рик Декард' },
-      { name: 'Ана де Армас', role: 'Джой' },
-      { name: 'Сильвия Хукс', role: 'Лав' },
-      { name: 'Робин Райт', role: 'Лейтенант Джоши' },
-      { name: 'Джаред Лето', role: 'Ниандер Уоллес' },
-    ],
-    passportLabel: 'Паспорт «Отдушины»',
-    passportTags: ['для дождливой ночи', 'чтобы помолчать'],
-    scoringLabel: 'Оценка TWINPY',
-  },
-  en: {
-    synopsisLabel: 'Synopsis',
-    synopsis:
-      'LAPD Blade Runner K uncovers a long-buried secret capable of plunging what remains of society into chaos. Searching for what is genuinely real inside his own implanted memories, his quiet investigation leads him through rain-soaked ruins toward former runner Rick Deckard.',
-    castLabel: 'Cast',
-    cast: [
-      { name: 'Ryan Gosling', role: 'Officer K' },
-      { name: 'Harrison Ford', role: 'Rick Deckard' },
-      { name: 'Ana de Armas', role: 'Joi' },
-      { name: 'Sylvia Hoeks', role: 'Luv' },
-      { name: 'Robin Wright', role: 'Lt. Joshi' },
-      { name: 'Jared Leto', role: 'Niander Wallace' },
-    ],
-    passportLabel: 'Solace Passport',
-    passportTags: ['for a rainy night', 'to sit in silence'],
-    scoringLabel: 'TWINPY Score',
-  },
+export const CASSETTE_DOSSIER = {
+  title: 'Бегущий по лезвию 2049',
+  year: '2017',
+  director: 'Дени Вильнёв',
+  runtime: '164 мин',
+  synopsis:
+    'Офицер полиции Лос-Анджелеса Кей обнаруживает давно погребённую тайну, способную разрушить хрупкий порядок между людьми и репликантами. Чтобы понять, что в его воспоминаниях настоящее, он отправляется через туманные руины старого мира.',
+  cast: [
+    { name: 'Райан Гослинг', role: 'Офицер Кей' },
+    { name: 'Харрисон Форд', role: 'Рик Декард' },
+    { name: 'Ана де Армас', role: 'Джой' },
+    { name: 'Сильвия Хукс', role: 'Лав' },
+    { name: 'Робин Райт', role: 'Лейтенант Джоши' },
+    { name: 'Джаред Лето', role: 'Ниандер Уоллес' },
+  ],
 };
 
+export interface PulsePoint {
+  id: string;
+  label: string;
+  films: number;
+  avgScore: number;
+  highlight: string;
+}
+
+export const PULSE_RHYTHM_POINTS: PulsePoint[] = [
+  { id: 'm1', label: 'Июль', films: 5, avgScore: 4.15, highlight: 'Летний ночной нуар' },
+  { id: 'm2', label: 'Авг', films: 8, avgScore: 4.42, highlight: 'Марафон Вильнёва' },
+  { id: 'm3', label: 'Сент', films: 6, avgScore: 4.30, highlight: 'Камерные драмы' },
+  { id: 'm4', label: 'Окт', films: 11, avgScore: 4.68, highlight: 'Неделя Линча' },
+  { id: 'm5', label: 'Нояб', films: 9, avgScore: 4.55, highlight: 'Азиатский артхаус' },
+  { id: 'm6', label: 'Дек', films: 13, avgScore: 4.76, highlight: 'Зимний кино-ритуал' },
+];
+
+export interface ScoreSpectrumBin {
+  range: string;
+  count: number;
+  percent: number;
+}
+
+export const SCORE_SPECTRUM_BINS: ScoreSpectrumBin[] = [
+  { range: '1.0–2.0', count: 2, percent: 12 },
+  { range: '2.0–3.0', count: 4, percent: 24 },
+  { range: '3.0–4.0', count: 10, percent: 54 },
+  { range: '4.0–4.5', count: 15, percent: 78 },
+  { range: '4.5–5.0', count: 21, percent: 100 },
+];
+
+export interface DiaryMockCard {
+  id: string;
+  title: string;
+  year: number;
+  director: string;
+  dateLabel: string;
+  sortDate: number;
+  score: number;
+  note: string;
+  poster: string;
+}
+
+export const PROFILE_DIARY_CARDS: DiaryMockCard[] = [
+  {
+    id: 'diary-1',
+    title: 'Бегущий по лезвию 2049',
+    year: 2017,
+    director: 'Дени Вильнёв',
+    dateLabel: '21 декабря · 23:40',
+    sortDate: 20261221,
+    score: 4.85,
+    note: 'Каждый раз поражает, как свет Дикинса ложится на мокрый бетон и тихие паузы.',
+    poster: '/src/assets/images/cinema_rainy_silhouette_1797167871032.jpg',
+  },
+  {
+    id: 'diary-2',
+    title: 'Интерстеллар',
+    year: 2014,
+    director: 'Кристофер Нолан',
+    dateLabel: '14 декабря · 22:15',
+    sortDate: 20261214,
+    score: 4.70,
+    note: 'Сцена с видеосообщениями за 23 года и органный пульс при стыковке до сих пор на разрыв.',
+    poster: '/src/assets/images/cinema_cosmic_horizon_1797167876482.jpg',
+  },
+  {
+    id: 'diary-3',
+    title: 'Твин Пикс: Сквозь огонь',
+    year: 1992,
+    director: 'Дэвид Линч',
+    dateLabel: '03 декабря · 01:10',
+    sortDate: 20261203,
+    score: 4.95,
+    note: 'Самый гипнотический розовый полумрак и звук ветра в соснах, который помнишь кожей.',
+    poster: '/src/assets/images/cinema_rainy_silhouette_1797167871032.jpg',
+  },
+];
