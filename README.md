@@ -23,11 +23,6 @@ A balance between melancholic 35mm night-cinema grain, soft optical glass, and c
 | **Muted Text** (`--text-muted`) | `#A58CA8` | `#A58CA8` *(on cards)* / `#685570` *(on velvet)* |
 | **Accent & Soft Glow** (`--accent`) | `#E86BA8` | `#E86BA8` |
 
-### Typography & Texture
-* **Interface Font:** `Jura` (Google Fonts — Cyrillic & Latin, antialiased)
-* **Editorial Display (Homepage):** `Oi` (glass-outline) + `Fraunces` (soft optical serif)
-* **Atmosphere:** Global static 35mm analog film grain + diffused rose halo across every page
-
 ---
 
 ## Sandbox Modules & Progress
